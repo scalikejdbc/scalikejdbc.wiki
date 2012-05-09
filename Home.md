@@ -1,1 +1,3 @@
-Welcome to the scalikejdbc wiki!
+# ScalikeJDBC
+
+- [Cookbook](https://github.com/seratch/scalikejdbc/wiki/GettingStarted)
