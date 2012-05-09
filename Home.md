@@ -1,3 +1,3 @@
 # ScalikeJDBC
 
-- [Cookbook](https://github.com/seratch/scalikejdbc/wiki/GettingStarted)
+- [Getting Started](https://github.com/seratch/scalikejdbc/wiki/GettingStarted)
