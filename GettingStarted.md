@@ -1,51 +1,5 @@
 # ScalikeJDBC - A thin JDBC wrapper in Scala
 
-
-## Just write SQL
-
-This is a thin JDBC wrapper library which just uses `java.sql.PreparedStatement` internally.
-
-Users only need to write SQL and map from `java.sql.ResultSet` objects to Scala objects.
-
-It's pretty simple, really.
-
-
-If you want simple mappers, please also try scalikejdbc-mapper-generator.
-
-https://github.com/seratch/scalikejdbc-mapper-generator
-
-
-## Supported RDBMS
-
-Passed all the unit tests with the following RDBMS.
-
-- PostgreSQL
-- MySQL 
-- H2 Database Engine
-- HSQLDB
-
-[![Build Status](https://secure.travis-ci.org/seratch/scalikejdbc.png?branch=master)](http://travis-ci.org/seratch/scalikejdbc)
-
-
-## Setup
-
-### sbt
-
-```scala
-resolvers += "sonatype" at "http://oss.sonatype.org/content/repositories/releases"
-
-libraryDependencies += "com.github.seratch" %% "scalikejdbc" % "[1.0,)"
-```
-
-### ls.implicit.ly
-
-http://ls.implicit.ly/seratch/scalikejdbc
-
-```
-ls -n scalikejdbc
-ls-install scalikejdbc
-```
-
 ## Basic Usage
 
 Please see this sample:
