@@ -25,7 +25,7 @@ Using `java.sq.DriverManager` is the simplest approarch.
 ```scala
 import scalikejdbc._
 Class.forName(driverName)
-val db = new DB(DriverManager.getConnection(url, user, password))
+val db = DB(DriverManager.getConnection(url, user, password))
 try {
   val name: Option[String] = db readOnly { 
     session => session.single("select * from emp where id = ?", 1) { _.string("name") } 
@@ -44,7 +44,7 @@ It uses [Apache Commons DBCP](http://commons.apache.org/dbcp/) internally.
 import scalikejdbc._
 Class.forName(driverName)
 ConnectionPool.singleton(url, user, password)
-val db = new DB(ConnectionPool.borrow())
+val db = DB(ConnectionPool.borrow())
 try {
   // ...
 } finally { db.close() }
@@ -57,7 +57,7 @@ import scalikejdbc._
 Class.forName(driverName)
 ConnectionPool.add('db1, url1, user1, password1)
 ConnectionPool.add('db2, url2, user2, password2)
-val db = new DB(ConnectionPool('db1).borrow())
+val db = DB(ConnectionPool('db1).borrow())
 try {
   // ...
 } finally { db.close() }
@@ -170,7 +170,7 @@ DB readOnly { session =>
 
 ```scala
 val conn = ConnectionPool.borrow()
-val db = new DB(conn)
+val db = DB(conn)
 db.begin()
 
 db withinTx { session =>
@@ -273,7 +273,7 @@ Execute query / update in already existing transctions.
 `Tx#begin()`, `Tx#rollback()` or `Tx#commit()` should be handled. 
 
 ```scala
-val db = new DB(conn)
+val db = DB(conn)
 try {
   db.begin()
   val names = db withinTx { session => 
@@ -283,7 +283,7 @@ try {
   db.rollback() // it might throw Exception
 } finally { db.close() }
 
-val db = new DB(conn)
+val db = DB(conn)
 try {
   db.begin()
   val session = db.withinTxSession()
