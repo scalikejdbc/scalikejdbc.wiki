@@ -25,12 +25,11 @@ Using `java.sq.DriverManager` is the simplest approarch.
 ```scala
 import scalikejdbc._
 Class.forName(driverName)
-val db = DB(DriverManager.getConnection(url, user, password))
-try {
+using(DB(DriverManager.getConnection(url, user, password))) { db =>
   val name: Option[String] = db readOnly { 
     session => session.single("select * from emp where id = ?", 1) { _.string("name") } 
   }
-} finally { db.close() }
+}
 ```
 
 
@@ -44,10 +43,9 @@ It uses [Apache Commons DBCP](http://commons.apache.org/dbcp/) internally.
 import scalikejdbc._
 Class.forName(driverName)
 ConnectionPool.singleton(url, user, password)
-val db = DB(ConnectionPool.borrow())
-try {
+using(DB(ConnectionPool.borrow())) { db =>
   // ...
-} finally { db.close() }
+}
 ```
 
 If you need to connect several data-sources:
@@ -57,10 +55,9 @@ import scalikejdbc._
 Class.forName(driverName)
 ConnectionPool.add('db1, url1, user1, password1)
 ConnectionPool.add('db2, url2, user2, password2)
-val db = DB(ConnectionPool('db1).borrow())
-try {
+using(DB(ConnectionPool('db1).borrow())) { db =>
   // ...
-} finally { db.close() }
+}
 ```
 
 Using DB/NamedDB object is much simpler.
@@ -92,7 +89,7 @@ def doSomething() = {
 }
 def finalize() = {
   val db = ThreadLocalDB.load()
-  db.close()
+  try { db.close() } catch { case e => }
 }
 ```
 
