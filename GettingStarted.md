@@ -326,7 +326,7 @@ DB autoCommit { implicit session =>
 }
 ```
 
-### Executal SQL template
+### Executable SQL template
 
 Instead of embedding `?`(place holder), you can specify executable SQL as template.
 
