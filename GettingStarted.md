@@ -326,6 +326,24 @@ DB autoCommit { implicit session =>
 }
 ```
 
+### Execubtal SQL template
+
+Instead of embedding `?`(place holder), you can specify executable SQL as template.
+
+Using this API, it's possible to validate SQL before building into application.
+
+Usage is simple. Just use Scala Symbol literal in comment with dummy value in SQL template, and pass named values by using not `bind(Any*)` but `bindByName((Symbol, Any)*)`.
+
+```scala
+val andy: Option[Emp] = SQL("select * from emp where id = /*'id*/123 and name = /*'name*/'Alice'")
+  .bindByName('id -> 1, 'name -> "Andy")
+  .map(empMapper).single.apply() // or toOption.apply()
+
+SQL("insert into company values (/*'id*/1, /*'name*/'Oracle')")
+  .bindByName('id -> 1, 'name -> "Typesafe")
+  .update.apply()
+```
+
 
 ## Real World Example
 
@@ -410,4 +428,3 @@ DB localTxWithConnection { implicit conn =>
   val emps: List[Emp] = SQL("select * from emp").as(allColumns.*)
 }
 ```
-
