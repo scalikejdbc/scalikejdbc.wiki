@@ -351,7 +351,7 @@ When `AutoSession` is passed, `DB readOnly { session => ... }` for `#executeQuer
 
 ```scala
 def find(id: Long)(implicit session: DBSession = AutoSession): Option[User] = {
-  SQL("select * from user").map(*).single.apply() 
+  SQL("select * from user where id = ?").bind(id).map(*).single.apply() 
 }
 ```
 
@@ -360,8 +360,8 @@ means:
 ```scala
 def find(id: Long)(implicit session: DBSession = AutoSession): Option[User] = {
   session match {
-    case AutoSession => DB readOnly { implicit session => SQL("select * from user").map(*).single.apply() }
-    case _ => SQL("select * from user").map(*).single.apply() 
+    case AutoSession => DB readOnly { implicit session => SQL("select * from user where id = ?").bind(id).map(*).single.apply() }
+    case _ => SQL("select * from user where id = ?").bind(id).map(*).single.apply() 
   }
 }
 ```
@@ -383,7 +383,7 @@ If you want to do the same with `NamedDB`, write pattern matching by yourself.
 
 ```scala
 def find(id: Long)(implicit session: DBSession = AutoSession): Option[User] = {
-  val sql = SQL("select * from user").map(*).single
+  val sql = SQL("select * from user where id = ?").bind(id).map(*).single
   session match {
     case AutoSession => NamedDB('secondary) readOnly { implicit session => sql.apply() }
     case _ => sql.apply()
