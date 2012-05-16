@@ -343,6 +343,55 @@ SQL("insert into company values (/*'id*/1, /*'name*/'Oracle')")
 ```
 
 
+### AutoSession
+
+`SQL.{...}.apply()(implicit session)` can accept `scalikejdbc.AutoSession`. 
+
+When `AutoSession` is passed, internally block `DB readOnly { session => ... }` for `#executeQuery()`, `DB autoCommit { session => ... }` for `#exeute()` and `#executeUpdate()` will be created.
+
+```scala
+def find(id: Long)(implicit session: DBSession = AutoSession): Option[User] = {
+  SQL("select * from user").map(*).single.apply() 
+}
+```
+
+means:
+
+```scala
+def find(id: Long)(implicit session: DBSession = AutoSession): Option[User] = {
+  session match {
+    case AutoSession => DB readOnly { implicit session => SQL("select * from user").map(*).single.apply() }
+    case _ => SQL("select * from user").map(*).single.apply() 
+  }
+}
+```
+
+Following is an example to use `AutoSession`:
+
+```scala
+User.find(123) // AutoSession
+
+DB localTx { implicit session =>
+  User.findByName("Alice").foreach { user => 
+    user.copy(something = "wrong").save() 
+  } 
+  val mightBeUpdated = User.find(123) // select in the transaction, not AutoSession
+}
+```
+
+If you want to do the same with `NamedDB`, write pattern matching by yourself.
+
+```scala
+def find(id: Long)(implicit session: DBSession = AutoSession): Option[User] = {
+  val sql = SQL("select * from user").map(*).single
+  session match {
+    case AutoSession => NamedDB('secondary) readOnly { implicit session => sql.apply() }
+    case _ => sql.apply()
+  }
+}
+```
+
+
 ## Real World Example
 
 ### TxFilter Example
