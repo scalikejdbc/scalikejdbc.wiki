@@ -347,7 +347,7 @@ SQL("insert into company values (/*'id*/1, /*'name*/'Oracle')")
 
 `SQL.{...}.apply()(implicit session)` can accept `scalikejdbc.AutoSession`. 
 
-When `AutoSession` is passed, internally block `DB readOnly { session => ... }` for `#executeQuery()`, `DB autoCommit { session => ... }` for `#exeute()` and `#executeUpdate()` will be created.
+When `AutoSession` is passed, `DB readOnly { session => ... }` for `#executeQuery()` and `DB autoCommit { session => ... }` for `#exeute()` and `#executeUpdate()` will be executed internally.
 
 ```scala
 def find(id: Long)(implicit session: DBSession = AutoSession): Option[User] = {
