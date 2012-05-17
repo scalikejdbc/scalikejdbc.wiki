@@ -394,7 +394,7 @@ def find(id: Long)(implicit session: DBSession = AutoSession): Option[User] = {
 ```
 
 
-## Real World Example
+## Appendix
 
 ### TxFilter Example
 
