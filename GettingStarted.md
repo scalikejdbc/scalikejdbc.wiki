@@ -347,7 +347,7 @@ SQL("insert into company values (/*'id*/1, /*'name*/'Oracle')")
 
 `SQL.{...}.apply()(implicit session)` can accept `scalikejdbc.AutoSession`. 
 
-When `AutoSession` is passed, `DB readOnly { session => ... }` for `#executeQuery()` and `DB autoCommit { session => ... }` for `#exeute()` and `#executeUpdate()` will be executed internally.
+When `AutoSession` is passed, `DB readOnly { session => ... }` (for `#executeQuery()`) or `DB autoCommit { session => ... }` (for `#exeute()` and `#executeUpdate()`) will be executed internally.
 
 ```scala
 def find(id: Long)(implicit session: DBSession = AutoSession): Option[User] = {
@@ -360,7 +360,9 @@ means:
 ```scala
 def find(id: Long)(implicit session: DBSession = AutoSession): Option[User] = {
   session match {
-    case AutoSession => DB readOnly { implicit session => SQL("select * from user where id = ?").bind(id).map(*).single.apply() }
+    case AutoSession => DB readOnly { implicit s => 
+        SQL("select * from user where id = ?").bind(id).map(*).single.apply()
+      }
     case _ => SQL("select * from user where id = ?").bind(id).map(*).single.apply() 
   }
 }
@@ -385,7 +387,7 @@ If you want to do the same with `NamedDB`, write pattern matching by yourself.
 def find(id: Long)(implicit session: DBSession = AutoSession): Option[User] = {
   val sql = SQL("select * from user where id = ?").bind(id).map(*).single
   session match {
-    case AutoSession => NamedDB('secondary) readOnly { implicit session => sql.apply() }
+    case AutoSession => NamedDB('secondary) readOnly (implicit s => sql.apply())
     case _ => sql.apply()
   }
 }
