@@ -387,7 +387,7 @@ If you want to do the same with `NamedDB`, write pattern matching by yourself.
 def find(id: Long)(implicit session: DBSession = AutoSession): Option[User] = {
   val sql = SQL("select * from user where id = ?").bind(id).map(*).single
   session match {
-    case AutoSession => NamedDB('secondary) readOnly (implicit s => sql.apply())
+    case AutoSession => NamedDB('secondary) readOnly (implicit s => sql.apply()(s))
     case _ => sql.apply()
   }
 }
