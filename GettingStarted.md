@@ -7,18 +7,18 @@ Please see this sample:
 https://github.com/seratch/scalikejdbc/blob/master/src/test/scala/BasicUsageSpec.scala
 
 
-## DB object
+## Getting started wtih DB blocks
 
 `scalikejdbc.DB` is the basic class in using this library.
 
 It manages DB connection and also provides active sessions and transaction operations.
 
 
-### Connection Management
+### Connection management
 
 There are two approaches to manage DB connections.
 
-#### DriverManager
+#### Using DriverManager
 
 Using `java.sq.DriverManager` is the simplest approarch.
 
@@ -26,18 +26,18 @@ Using `java.sq.DriverManager` is the simplest approarch.
 import scalikejdbc._
 Class.forName(driverName)
 using(DB(DriverManager.getConnection(url, user, password))) { db =>
-  val name: Option[String] = db readOnly { 
-    session => session.single("select * from emp where id = ?", 1) { _.string("name") } 
+  val name: Option[String] = db readOnly { implicit session => 
+    SQL("select * from emp where id = ?").bind(1).map(rs => rs.string("name")).single.apply() 
   }
 }
 ```
 
 
-#### ConnectionPool
+#### Using ConnectionPool
 
 Using `scalikejdbc.ConnectionPool` is encouraged. 
 
-It uses [Apache Commons DBCP](http://commons.apache.org/dbcp/) internally.
+By default, `ConnectionPool` uses [Apache Commons DBCP](http://commons.apache.org/dbcp/) internally.
 
 ```scala
 import scalikejdbc._
@@ -64,17 +64,30 @@ Using DB/NamedDB object is much simpler.
 
 ```scala
 // borrow a new connection automatically
-val name: Option[String] = DB readOnly { session => 
-  session.single("select * from emp where id = ?", 1) { _.string("name") }
+val name: Option[String] = DB readOnly { implicit session => 
+  SQL("select * from emp where id = ?").bind(1).map(rs => rs.string("name")).single.apply()
 } // Already the borrowed connection closed
 
-val name: Option[String] = NamedDB('named) readOnly { session => 
-  session.single("select * from emp where id = ?", 1) { _.string("name") }
+val name: Option[String] = NamedDB('named) readOnly { implicit session => 
+  SQL("select * from emp where id = ?").bind(1).map(rs => rs.string("name")).single.apply()
 } // Already the borrowed connection closed
 ```
 
+You can also specify your own connection provider as follows:
 
-### Thread-local Connection
+```scala
+class MyConnectionPoolFactory extends ConnectionPoolFactory {
+  def apply(url: String, user: String, password: String, settings: ConnectionPoolSettings) = {
+    new MyConnectionPool(url, user, password)
+  }
+}
+
+val factory = new MyConnectionPoolFactory
+ConnectionPool.add('xxxx, url, user, password)(factory)
+```
+
+
+### Thread-local Connection pattern
 
 You can share DB connections as thread-local values.
 
@@ -84,12 +97,56 @@ def init() = {
   newDB.begin()
 }
 // after that..
-def doSomething() = {
+def action() = {
   val db = ThreadLocalDB.load()
 }
 def finalize() = {
-  val db = ThreadLocalDB.load()
-  try { db.close() } catch { case e => }
+  try { ThreadLocalDB.load().close() } catch { case e => }
+}
+```
+
+
+## SQL, bind params, map, specify output type and apply
+
+The default way to use ScalikeJDBC is `SQL(String).map(f).{output}.apply()` API. It's also possible to use 'DBSession`'s methods directly.
+
+```scala
+val name: Option[String] = DB readOnly { implicit session =>
+  SQL("select * from emp where id = ?")
+    .bind(1)
+    .map { rs => rs.string("name") }
+    .single
+    .apply()
+}
+```
+
+When you call the `#apply` method, the specified SQL statement will be executed and the result will be extracted from the `ResultSet` object, and finally the statement will be closed. In other words, the part in advance of `#apply` is reusable. 
+
+```scala
+import scalikejdbc._
+import scala.Option
+
+DB autoCommit { implicit session =>
+
+  case class Emp(id: Int, name: Option[String])
+  val * = (rs: WrappedResultSet) => Emp(rs.int("id"), Option(rs.string("name")))
+
+  // query
+  val all: List[Emp] = SQL("select * from emp order by id limit 10").map(*).list.apply()
+  val first: Option[Emp] = SQL("select * from emp order by id limit 10").map(*).first.apply()
+  val andy: Option[Emp] = SQL("select * from emp where id = ? and name = ?")
+    .bind(1, "Andy").map(*).single.apply()
+
+  // update
+  SQL("insert into company values (?, ?)").bind(1,"Typesafe").update.apply()
+
+  val id: Long = SQL("insert into company (name) values (?)")
+    .bind("Oracle")
+    .updateAndReturnGeneratedKey.apply()
+
+  // execute
+  SQL("create table company (id integer primary key, name varchar(30))").execute.apply()
+
 }
 ```
 
@@ -109,24 +166,24 @@ ScalikeJDBC has various query APIs.
 
 ```scala
 // simple example
-val name: Option[String] = DB readOnly { session =>
-  session.single("select * from emp where id = ?", 1) { _.string("name") }
+val name: Option[String] = DB readOnly { implicit session =>
+  SQL("select * from emp where id = ?").bind(1).map(rs => rs.string("name")).single.apply()
 }
 
 // defined mapper as a function
-val extractName = (rs: WrappedResultSet) => rs.string("name")
+val nameOnly = (rs: WrappedResultSet) => rs.string("name")
 
-val name: Option[String] = DB readOnly {
-  _.single("select * from emp where id = ?", 1)(extractName)
+val name: Option[String] = DB readOnly { implicit session =>
+  SQL("select * from emp where id = ?").bind(1).map(nameOnly).single.apply()
 }
 
 // define a class to map the result
 case class Emp(id: String, name: String)
 
-val emp: Option[Emp] = DB readOnly { session =>
-  session.single("select * from emp where id = ?", 1) { 
-    rs => Emp(rs.string("id"), rs.string("name"))
-  }
+val emp: Option[Emp] = DB readOnly { implicit session =>
+  SQL("select * from emp where id = ?")
+    .bind(1).map(rs => Emp(rs.string("id"), rs.string("name")))
+    .single.apply()
 }
 ```
 
@@ -135,8 +192,8 @@ val emp: Option[Emp] = DB readOnly { session =>
 `first` returns the first row optionally.
 
 ```scala
-val name: Option[String] = DB readOnly { session =>
-  session.first("select * from emp") { _.string("name") }
+val name: Option[String] = DB readOnly { implicit session =>
+  SQL("select * from emp").map(rs => rs.string("name")).first.apply()
 }
 ```
 
@@ -145,8 +202,8 @@ val name: Option[String] = DB readOnly { session =>
 `list` returns multiple rows as `scala.collection.immutable.List`.
 
 ```scala
-val names: List[String] = DB readOnly { session =>
-  session.list("select * from emp") { _.string("name") }
+val names: List[String] = DB readOnly { implicit session =>
+  SQL("select * from emp").map(rs => rs.string("name")).list.apply()
 }
 ```
 
@@ -170,22 +227,24 @@ val conn = ConnectionPool.borrow()
 val db = DB(conn)
 db.begin()
 
-db withinTx { session =>
-  session.update("""insert into emp (id, name, created_at) values (?, ?)""",
-    123, "foo", new org.joda.time.DateTime) 
-    // java.util.Date, java.sql.* are also available
-}
-val id: Long = db withTx { session =>
-  session.updateAndReturnGeneratedKey("insert into emp (name, created_at) values (?, ?)", 
-    "bar", new java.util.Date) 
+db withinTx { implicit session =>
+  SQL("""insert into emp (id, name, created_at) values (?, ?, ?)""")
+    .bind(123, "foo", DateTime.now) // java.util.Date, java.sql.* are also available
+    .update.apply() 
 }
 
-db withinTx { session => 
-  session.update("update emp set name = ? where id = ?", "bar", 1) 
+val id: Long = db withTx { implicit session =>
+  SQL("insert into emp (name, created_at) values (?, ?)")
+    .bind("bar", new java.util.Date)
+    .updateAndReturnGeneratedKey.apply() 
 }
 
-db withinTx { session =>
-  session.update("delete emp where id = ?", 1) 
+db withinTx { implicit session => 
+  SQL("update emp set name = ? where id = ?").bind("bar", 1).update.apply() 
+}
+
+db withinTx { implicit session =>
+  SQL("delete emp where id = ?").bind(1).update.apply() 
 }
 
 db.commit()
@@ -197,8 +256,8 @@ db.close()
 `execute` executes `java.sql.PreparedStatement#execute()`.
 
 ```scala
-DB autoCommit { session =>
-  session.execute("create table emp (id integer primary key, name varchar(30))")
+DB autoCommit { implicit session =>
+  SQL("create table emp (id integer primary key, name varchar(30))").execute.apply()
 }
 ```
 
@@ -211,10 +270,11 @@ Execute query in read-only mode.
 
 ```scala
 val names = DB readOnly { session => 
-  session.list("select * from emp") { rs => rs.string("name") }
+  SQL("select * from emp").map { rs => rs.string("name") }.list.apply()
 }
 
-val session = DB.readOnlySession
+implicit val session = DB.readOnlySession
+val names = SQL("select * from emp").map { rs => rs.string("name") }.list.apply()
 val names = session.list("select * from emp") { rs => rs.string("name") }
 session.close()
 ```
@@ -222,8 +282,8 @@ session.close()
 Of course, updating in read-only mode will cause `java.sql.SQLException`.
 
 ```scala
-DB readOnly { session =>
-  session.update("update emp set name = ? where id = ?", "foo", 1)
+DB readOnly { implicit session =>
+  SQL("update emp set name = ? where id = ?").bind("foo", 1).update.apply()
 } // will throw java.sql.SQLException
 ```
 
@@ -233,18 +293,18 @@ DB readOnly { session =>
 Execute query / update in auto-commit mode.
 
 ```scala
-val count = DB autoCommit { session =>
-  session.update("update emp set name = ? where id = ?", "foo", 1)
+val count = DB autoCommit { implicit session =>
+  SQL("update emp set name = ? where id = ?").bind("foo", 1).update.apply()
 }
 ```
 
 When using autoCommitSession, every operation will execute in auto-commit mode.
 
 ```scala
-val session = DB.autoCommitSession
+implicit val session = DB.autoCommitSession
 try {
-  session.update("update emp set name = ? where id = ?", "foo", 1) // auto-commit
-  session.update("update emp set name = ? where id = ?", "bar", 2) // auto-commit
+  SQL("update emp set name = ? where id = ?").bind("foo", 1).update.apply() // auto-commit
+  SQL("update emp set name = ? where id = ?").bind("bar", 2).update.apply() // auto-commit
 } finally { session.close() }
 ```
 
@@ -255,10 +315,10 @@ Execute query / update in block-scoped transactions.
 If an Exception was thrown in the block, the transaction will perform rollback automatically.
 
 ```scala
-val count = DB localTx { session =>
+val count = DB localTx { implicit session =>
   // --- transcation scope start ---
-  session.update("update emp set name = ? where id = ?", "foo", 1)
-  session.update("update emp set name = ? where id = ?", "bar", 2)
+  SQL("update emp set name = ? where id = ?").bind("foo", 1).update.apply()
+  SQL("update emp set name = ? where id = ?").bind("bar", 2).update.apply()
   // --- transaction scope end ---
 }
 ```
@@ -273,9 +333,9 @@ Execute query / update in already existing transctions.
 val db = DB(conn)
 try {
   db.begin()
-  val names = db withinTx { session => 
+  val names = db withinTx { implicit session => 
     // if a transaction has not been started, IllegalStateException will be thrown
-    session.list("select * from emp") { rs => rs.string("name") }
+    SQL("select * from emp").map { rs => rs.string("name") }.list.apply()
   }
   db.rollback() // it might throw Exception
 } finally { db.close() }
@@ -283,48 +343,12 @@ try {
 val db = DB(conn)
 try {
   db.begin()
-  val session = db.withinTxSession()
-  val names = session.list("select * from emp") { rs => rs.string("name") }
+  implicit val session = db.withinTxSession()
+  val names = SQL("select * from emp").map { rs => rs.string("name") }.list.apply()
   db.rollbackIfActive() // it NEVER throws Exception
 } finally { db.close() }
 ```
 
-
-## SQL, bind params, map, specify output type and apply
-
-Not only using `DBSession` directly, but also using `SQL(String).map(f).{output}.apply()` API is useful.
-
-```scala
-val name: Option[String] = DB readOnly { implicit session =>
-  SQL("select * from emp where id = ?")
-    .bind(1)
-    .map { rs => rs.string("name") }
-    .single
-    .apply()
-}
-```
-
-When you call the `#apply` method, the specified SQL statement will be executed and the result will be extracted from the `ResultSet` object, and finally the statement will be closed.
-
-```scala
-import scalikejdbc._
-import scala.Option
-
-DB autoCommit { implicit session =>
-
-  case class Emp(id: Int, name: Option[String])
-  val empMapper = (rs: WrappedResultSet) => Emp(rs.int("id"), Option(rs.string("name")))
-
-  val emps: List[Emp] = SQL("select * from emp order by id limit 10").map(empMapper).list.apply() // or toList.apply()
-  val firstEmp: Option[Emp] = SQL("select * from emp order by id limit 10").map(empMapper).first.apply() // or headOption.apply()
-  val andy: Option[Emp] = SQL("select * from emp where id = ? and name = ?").bind(1, "Andy").map(empMapper).single.apply() // or toOption.apply()
-
-  val result: Boolean = SQL("create table company (id integer primary key, name varchar(30))").execute.apply()
-  val count: Int = SQL("insert into company values (?, ?)").bind(1,"Typesafe").update.apply()
-  val id: Long = SQL("insert into company (name) values (?)").bind("Oracle").updateAndReturnGeneratedKey.apply()
-
-}
-```
 
 ### Executable SQL template
 
@@ -381,15 +405,11 @@ DB localTx { implicit session =>
 }
 ```
 
-If you want to do the same with `NamedDB`, write pattern matching by yourself.
+If you want to do the same with `NamedDB`, use `NamedAutoSession`.
 
 ```scala
-def find(id: Long)(implicit session: DBSession = AutoSession): Option[User] = {
-  val sql = SQL("select * from user where id = ?").bind(id).map(*).single
-  session match {
-    case AutoSession => NamedDB('secondary) readOnly (implicit s => sql.apply()(s))
-    case _ => sql.apply()
-  }
+def find(id: Long)(implicit session: DBSession = NamedAutoSession('secondary)): Option[User] = {
+  SQL("select * from user where id = ?").bind(id).map(*).single.apply() 
 }
 ```
 
@@ -439,7 +459,9 @@ class PlanWithTx extends Plan {
   def intent = {
     case req @ GET(Path("/rollbackTest")) =>
       val db = ThreadLocalDB.load()
-      db withinTx { _.update("update emp set name = ? where id = ?", "foo", 1) } // or _.executeUpdate
+      db withinTx { implicit session =>
+        SQL("update emp set name = ? where id = ?").bind("foo", 1).update.apply() 
+      } 
       throw new RuntimeException("Rollback Test!")
       // will perform rollback
   }
