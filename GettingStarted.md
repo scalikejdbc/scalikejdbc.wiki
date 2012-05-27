@@ -7,7 +7,7 @@ Please see this sample:
 https://github.com/seratch/scalikejdbc/blob/master/src/test/scala/BasicUsageSpec.scala
 
 
-## Getting started wtih DB blocks
+## Getting started with DB blocks
 
 `scalikejdbc.DB` is the basic class in using this library.
 
@@ -20,7 +20,7 @@ There are two approaches to manage DB connections.
 
 #### Using DriverManager
 
-Using `java.sq.DriverManager` is the simplest approarch.
+Using `java.sq.DriverManager` is the simplest approach.
 
 ```scala
 import scalikejdbc._
@@ -269,7 +269,7 @@ DB autoCommit { implicit session =>
 Execute query in read-only mode.
 
 ```scala
-val names = DB readOnly { session => 
+val names = DB readOnly { implicit session => 
   SQL("select * from emp").map { rs => rs.string("name") }.list.apply()
 }
 
@@ -325,7 +325,7 @@ val count = DB localTx { implicit session =>
 
 ### withinTx block / session
 
-Execute query / update in already existing transctions.
+Execute query / update in already existing transactions.
 
 `Tx#begin()`, `Tx#rollback()` or `Tx#commit()` should be handled. 
 
@@ -478,7 +478,7 @@ object Server1 extends App {
 
 ### Working with Play framework 2.x
 
-ScalikeJDBC works with Play framewrok(2.x).
+ScalikeJDBC works with Play framework(2.x).
 
 https://github.com/playframework/Play20
 
