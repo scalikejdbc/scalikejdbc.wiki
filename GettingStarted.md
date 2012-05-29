@@ -350,6 +350,32 @@ try {
 ```
 
 
+### Anorm SQL template
+
+Instead of embedding `?`(place holder), you can specify named place holders that is similar to [Anorm](http://www.playframework.org/documentation/2.0.1/ScalaAnorm).
+
+```scala
+SQL("""
+insert into user (
+  id,
+  email,
+  name,
+  encrypted_password
+) values (
+  {id},
+  {email},
+  {name},
+  {encryptedPassword}
+)
+""").bindByName(
+  'id -> 132430,
+  'emal -> "bob@example.com",
+  'name -> "Bob",
+  'encryptedPassword -> "xfewSZe2sd3w"
+).update.apply()
+```
+
+
 ### Executable SQL template
 
 Instead of embedding `?`(place holder), you can specify executable SQL as template. Using this API, it's possible to validate SQL before building into application. 
