@@ -150,6 +150,19 @@ DB autoCommit { implicit session =>
 }
 ```
 
+If you got such a compile error, you may forget calling `map(WrappedResultSet => A)` before `#apply()`.
+
+```scala
+error: Cannot prove that scalikejdbc.SQL[Nothing,scalikejdbc.NoExtractor] =:= scalikejdbc.SQL[Nothing,scalikejdbc.HasExtractor].
+  SQL("select * from user").list.apply()
+                                      ^
+```
+
+You should call `#map` previously.
+
+```scala
+SQL("select * from user").map(rs => User(rs.long("id"), rs.string("name"))).list.apply()
+```
 
 ## Operations
 
