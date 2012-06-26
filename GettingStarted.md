@@ -212,8 +212,8 @@ val names: List[String] = DB readOnly { implicit session =>
 `foreach` allows you to make some side-effect in iterations.
 
 ```scala
-DB readOnly { session =>
-  session.foreach("select * from emp") { rs => out.write(rs.string("name")) }
+DB readOnly { implicit session =>
+  SQL("select * from emp") foreach { rs => out.write(rs.string("name")) }
 }
 ```
 
@@ -258,6 +258,23 @@ db.close()
 ```scala
 DB autoCommit { implicit session =>
   SQL("create table emp (id integer primary key, name varchar(30))").execute.apply()
+}
+```
+
+
+### Batch API
+
+`batch` and `batchByName` executes `java.sql.PreparedStatement#executeBatch()`.
+
+```scala
+DB localTx {
+implicit session =>
+  // placeholder
+  val batchParams1: Seq[Seq[Any]] = (2001 to 3000).map(i => Seq(i, "name" + i))
+  SQL("insert into " + tableName + " (id, name) values (?, ?)").batch(batchParams1: _*).apply()
+  // bind by name
+  val batchParams2: Seq[Seq[(Symbol, Any)]] = (3001 to 4000).map(i => Seq('id -> i, 'name -> ("name" + i)))
+  SQL("insert into " + tableName + " (id, name) values ({id}, {name})").batchByName(batchParams2: _*).apply()
 }
 ```
 
