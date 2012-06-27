@@ -339,11 +339,11 @@ try {
 
 ```scala
 val count = DB localTx { implicit session =>
-  // --- transcation scope start ---
+  // --- トランザクション開始 ---
   SQL("update emp set name = ? where id = ?").bind("foo", 1).update.apply()
   SQL("update emp set name = ? where id = ?").bind("bar", 2).update.apply()
-  // --- transaction scope end ---
-}
+  // --- トランザクション終了 ---
+} // 途中で例外が throw されたらロールバック
 ```
 
 ### withinTx ブロック / セッション
