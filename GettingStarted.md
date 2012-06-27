@@ -126,7 +126,7 @@ val name: Option[String] = DB readOnly { session =>
 }
 ```
 
-Before calling `#apply` method, the SQL statement has not been executed yet. In other words, the part of `SQL` in advance of `#apply` method is always reusable. 
+The following are some usage exmaples:
 
 ```scala
 import scalikejdbc._
@@ -155,6 +155,8 @@ DB autoCommit { implicit session =>
 
 }
 ```
+
+Before calling `#apply` method, the SQL statement has not been executed yet. In other words, the part of `SQL` in advance of `#apply` method is always reusable. 
 
 
 ## Operations
