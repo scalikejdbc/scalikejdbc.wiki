@@ -9,14 +9,12 @@ https://github.com/seratch/scalikejdbc/blob/master/src/test/scala/BasicUsageSpec
 
 ## Getting started with DB blocks
 
-`scalikejdbc.DB` is the basic class in using this library.
-
-It manages DB connection and also provides active sessions and transaction operations.
+`scalikejdbc.DB` is the basic class in using this library. This classs manages connections and transactions.
 
 
 ### Connection management
 
-There are two approaches to manage DB connections.
+There are two approaches to DB connection management.
 
 #### Using DriverManager
 
@@ -35,9 +33,7 @@ using(DB(DriverManager.getConnection(url, user, password))) { db =>
 
 #### Using ConnectionPool
 
-Using `scalikejdbc.ConnectionPool` is encouraged. 
-
-By default, `ConnectionPool` uses [Apache Commons DBCP](http://commons.apache.org/dbcp/) internally.
+Using `scalikejdbc.ConnectionPool` is encouraged. `ConnectionPool` is built with [Apache Commons DBCP](http://commons.apache.org/dbcp/) by default.
 
 ```scala
 import scalikejdbc._
@@ -48,7 +44,7 @@ using(DB(ConnectionPool.borrow())) { db =>
 }
 ```
 
-If you need to connect several data-sources:
+If you need to connect several data-sources, use `ConnectionPool.apply(dbName)` as follows:
 
 ```scala
 import scalikejdbc._
@@ -60,7 +56,7 @@ using(DB(ConnectionPool('db1).borrow())) { db =>
 }
 ```
 
-Using DB/NamedDB object is much simpler.
+Using `DB` object is much simpler. 
 
 ```scala
 // borrow a new connection automatically
@@ -73,7 +69,7 @@ val name: Option[String] = NamedDB('named) readOnly { implicit session =>
 } // Already the borrowed connection closed
 ```
 
-You can also specify your own connection provider as follows:
+If you want to use another one which is not Commons DBCP as the connection provider, You can also specify your own `ConnectionPoolFactory` as follows:
 
 ```scala
 class MyConnectionPoolFactory extends ConnectionPoolFactory {
@@ -108,7 +104,7 @@ def finalize() = {
 
 ## SQL, bind params, map, specify output type and apply
 
-The default way to use ScalikeJDBC is `SQL(String).map(f).{output}.apply()` API. It's also possible to use 'DBSession`'s methods directly.
+The default way is `SQL(String).map(f).{output}.apply()` API. 
 
 ```scala
 val name: Option[String] = DB readOnly { implicit session =>
@@ -120,7 +116,17 @@ val name: Option[String] = DB readOnly { implicit session =>
 }
 ```
 
-When you call the `#apply` method, the specified SQL statement will be executed and the result will be extracted from the `ResultSet` object, and finally the statement will be closed. In other words, the part in advance of `#apply` is reusable. 
+It's also possible to directly use `DBSession`'s methods that are called by SQL API internally.
+
+```scala
+val name: Option[String] = DB readOnly { session =>
+  session.single("select * from emp where id = ?", 1) { rs => 
+    rs.string("name") 
+  }
+}
+```
+
+Before calling `#apply` method, the SQL statement has not been executed yet. In other words, the part of `SQL` in advance of `#apply` method is always reusable. 
 
 ```scala
 import scalikejdbc._
@@ -155,14 +161,12 @@ DB autoCommit { implicit session =>
 
 ### Query API
 
-ScalikeJDBC has various query APIs. 
-
-`single`, `first`, `list` and `foreach`. All of them executes `java.sql.PreparedStatement#executeQuery()`.
+There are various query APIs. All of them (`single`, `first`, `list` and `foreach`) will execute `java.sql.PreparedStatement#executeQuery()`.
 
 
 #### single
 
-`single` returns single row optionally.
+`single` returns matched single row as an `Option` value. If matched rows is not single, Exception will be thrown.
 
 ```scala
 // simple example
@@ -189,7 +193,7 @@ val emp: Option[Emp] = DB readOnly { implicit session =>
 
 #### first
 
-`first` returns the first row optionally.
+`first` returns the first row of matched rows as an `Option` value.
 
 ```scala
 val name: Option[String] = DB readOnly { implicit session =>
@@ -199,7 +203,7 @@ val name: Option[String] = DB readOnly { implicit session =>
 
 #### list
 
-`list` returns multiple rows as `scala.collection.immutable.List`.
+`list` returns matched multiple rows as `scala.collection.immutable.List`.
 
 ```scala
 val names: List[String] = DB readOnly { implicit session =>
@@ -209,7 +213,7 @@ val names: List[String] = DB readOnly { implicit session =>
 
 #### foreach
 
-`foreach` allows you to make some side-effect in iterations.
+`foreach` allows you to make some side-effect in iterations. This API is useful for handling large resultset values.
 
 ```scala
 DB readOnly { implicit session =>
@@ -283,7 +287,7 @@ implicit session =>
 
 ### readOnly block / session
 
-Execute query in read-only mode.
+Executes query in read-only mode.
 
 ```scala
 val names = DB readOnly { implicit session => 
@@ -296,7 +300,7 @@ val names = session.list("select * from emp") { rs => rs.string("name") }
 session.close()
 ```
 
-Of course, updating in read-only mode will cause `java.sql.SQLException`.
+Of course, update operations in read-only mode will cause `java.sql.SQLException`.
 
 ```scala
 DB readOnly { implicit session =>
@@ -307,7 +311,7 @@ DB readOnly { implicit session =>
 
 ### autoCommit block / session
 
-Execute query / update in auto-commit mode.
+Executes query / update in auto-commit mode.
 
 ```scala
 val count = DB autoCommit { implicit session =>
@@ -315,7 +319,7 @@ val count = DB autoCommit { implicit session =>
 }
 ```
 
-When using autoCommitSession, every operation will execute in auto-commit mode.
+When using autoCommitSession, every operation will be executed in auto-commit mode.
 
 ```scala
 implicit val session = DB.autoCommitSession
@@ -327,7 +331,7 @@ try {
 
 ### localTx block
 
-Execute query / update in block-scoped transactions. 
+Executes query / update in block-scoped transactions. 
 
 If an Exception was thrown in the block, the transaction will perform rollback automatically.
 
@@ -342,9 +346,7 @@ val count = DB localTx { implicit session =>
 
 ### withinTx block / session
 
-Execute query / update in already existing transactions.
-
-`Tx#begin()`, `Tx#rollback()` or `Tx#commit()` should be handled. 
+Executes query / update in already existing transactions. In this case, all the transactional operations (such as `Tx#begin()`, `Tx#rollback()` or `Tx#commit()`) should be managed by users of ScalikeJDBC. 
 
 ```scala
 val db = DB(conn)
@@ -369,7 +371,10 @@ try {
 
 ### Anorm SQL template
 
-Instead of embedding `?`(place holder), you can specify named place holders that is similar to [Anorm](http://www.playframework.org/documentation/2.0.1/ScalaAnorm).
+Instead of embedding `?`(place holder), you can specify named values that is similar to [Anorm](http://www.playframework.org/documentation/2.0.1/ScalaAnorm).
+
+If some of the passed names by `#bindByName` are not used, or `#bind` is used although the template seems to be Anorm SQL template, runtime exception will be thrown.
+
 
 ```scala
 SQL("""
@@ -395,9 +400,15 @@ insert into user (
 
 ### Executable SQL template
 
-Instead of embedding `?`(place holder), you can specify executable SQL as template. Using this API, it's possible to validate SQL before building into application. 
+Instead of embedding `?`(place holder), you can specify executable SQL as template. Using this API, it's possible to validate SQL before building into applications. 
 
-Usage is simple. Use Scala Symbol literal in comment with dummy value in SQL template, and pass named values by using not `bind(Any*)` but `bindByName((Symbol, Any)*)`. When some of the passed names by `#bindByName` are not used, or `#bind` is used although the template seems to be executable SQL template, runtime exception will be thrown.
+This style is so popular among Java engineers in Japan (they calls this template as '2way SQL'). But at this time, it may be unfamiliar for most people that read this including you. 
+
+However, please don't worry. The usage is very simple. 
+
+Only embedding Scala Symbol literal in comment followed by some dummy value, and passing named values by `bindByName((Symbol, Any)*)`. That's all.
+
+Checking named values is used is also available as same as Anorm SQL template.
 
 ```scala
 val andy: Option[Emp] = SQL("select * from emp where id = /*'id*/123 and name = /*'name*/'Alice'")
@@ -412,7 +423,7 @@ SQL("insert into company values (/*'id*/1, /*'name*/'Oracle')")
 
 ### AutoSession
 
-`SQL.{...}.apply()(implicit session)` can accept `scalikejdbc.AutoSession`. 
+`scalikejdbc.AutoSession` starts a new DB session automatically if there is no active session. 
 
 When `AutoSession` is passed, `DB readOnly { session => ... }` (for `#executeQuery()`) or `DB autoCommit { session => ... }` (for `#exeute()` and `#executeUpdate()`) will be executed internally.
 
@@ -422,7 +433,7 @@ def find(id: Long)(implicit session: DBSession = AutoSession): Option[User] = {
 }
 ```
 
-means:
+Above means this:
 
 ```scala
 def find(id: Long)(implicit session: DBSession = AutoSession): Option[User] = {
@@ -435,7 +446,7 @@ def find(id: Long)(implicit session: DBSession = AutoSession): Option[User] = {
 }
 ```
 
-Following is an example to use `AutoSession`:
+The following is an example using `AutoSession` efficiently:
 
 ```scala
 User.find(123) // AutoSession
@@ -444,11 +455,11 @@ DB localTx { implicit session =>
   User.findByName("Alice").foreach { user => 
     user.copy(something = "wrong").save() 
   } 
-  val mightBeUpdated = User.find(123) // select in the transaction, not AutoSession
+  val mightBeUpdated = User.find(123) // in the transaction which is provided by the localTx block
 }
 ```
 
-If you want to do the same with `NamedDB`, use `NamedAutoSession`.
+If you want to do the same with `NamedDB`, use `NamedAutoSession` as follows.
 
 ```scala
 def find(id: Long)(implicit session: DBSession = NamedAutoSession('secondary)): Option[User] = {
@@ -495,7 +506,7 @@ class TxFilter extends Filter {
 
 ### Unfiltered Example
 
-Using the `TxFilter` in [unfiltered](https://github.com/unfiltered/unfiltered) app:
+Using the `TxFilter` in an [unfiltered](https://github.com/unfiltered/unfiltered) application:
 
 ```scala
 class PlanWithTx extends Plan {
@@ -528,7 +539,7 @@ https://github.com/playframework/Play20
 https://github.com/seratch/scalikejdbc-play-plugin
 
 
-ScalikeJDBC works fine with Anorm API.
+ScalikeJDBC works fine with Anorm API in `*WithConnection` blocks.
 
 ```scala
 import anorm._
