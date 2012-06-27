@@ -8,3 +8,5 @@
 
 - [Working with Play20](https://github.com/seratch/scalikejdbc-play-plugin)
 
+
+- [Getting Started（日本語）](https://github.com/seratch/scalikejdbc/wiki/GettingStartedInJapanese)
