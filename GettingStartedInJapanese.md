@@ -61,14 +61,14 @@ using(DB(ConnectionPool('db1).borrow())) { db =>
 `DB` オブジェクトを使うともっとシンプルになります。
 
 ```scala
-// borrow a new connection automatically
+// 新しいコネクションを自動的に取得する
 val name: Option[String] = DB readOnly { implicit session => 
   SQL("select * from emp where id = ?").bind(1).map(rs => rs.string("name")).single.apply()
-} // Already the borrowed connection closed
+} // この時点ではコネクションは既に close されている
 
 val name: Option[String] = NamedDB('named) readOnly { implicit session => 
   SQL("select * from emp where id = ?").bind(1).map(rs => rs.string("name")).single.apply()
-} // Already the borrowed connection closed
+} 
 ```
 
 もしデフォルトの Apache Commons DBCP ではないコネクション提供機構を使いたければ、このように自前の `ConnectionPoolFactory` を指定してください。
@@ -94,7 +94,7 @@ def init() = {
   val newDB = ThreadLocalDB.create(conn)
   newDB.begin()
 }
-// after that..
+// init が呼び出された後で
 def action() = {
   val db = ThreadLocalDB.load()
 }
@@ -139,20 +139,20 @@ DB autoCommit { implicit session =>
   case class Emp(id: Int, name: Option[String])
   val * = (rs: WrappedResultSet) => Emp(rs.int("id"), Option(rs.string("name")))
 
-  // query
+  // Query
   val all: List[Emp] = SQL("select * from emp order by id limit 10").map(*).list.apply()
   val first: Option[Emp] = SQL("select * from emp order by id limit 10").map(*).first.apply()
   val andy: Option[Emp] = SQL("select * from emp where id = ? and name = ?")
     .bind(1, "Andy").map(*).single.apply()
 
-  // update
+  // Update
   SQL("insert into company values (?, ?)").bind(1,"Typesafe").update.apply()
 
   val id: Long = SQL("insert into company (name) values (?)")
     .bind("Oracle")
     .updateAndReturnGeneratedKey.apply()
 
-  // execute
+  // Execute
   SQL("create table company (id integer primary key, name varchar(30))").execute.apply()
 
 }
