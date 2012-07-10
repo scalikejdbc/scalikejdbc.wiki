@@ -44,7 +44,7 @@ using(DB(ConnectionPool.borrow())) { db =>
 }
 ```
 
-If you need to connect several data-sources, use `ConnectionPool.apply(dbName)` as follows:
+If you need to connect several data-sources, use `ConnectionPool.add(dbName)` as follows:
 
 ```scala
 import scalikejdbc._
@@ -56,7 +56,7 @@ using(DB(ConnectionPool('db1).borrow())) { db =>
 }
 ```
 
-Using `DB` object is much simpler. 
+But above are too verbose. Using `DB` object is much simpler. 
 
 ```scala
 // borrow a new connection automatically
