@@ -4,7 +4,7 @@
 
 こちらのサンプルをご覧ください。
 
-https://github.com/seratch/scalikejdbc/blob/master/src/test/scala/BasicUsageSpec.scala
+https://github.com/seratch/scalikejdbc/blob/master/scalikejdbc-library/src/test/scala/BasicUsageSpec.scala
 
 
 ## DB オブジェクトについて
