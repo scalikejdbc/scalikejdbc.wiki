@@ -276,10 +276,10 @@ DB localTx {
 implicit session =>
   // placeholder
   val batchParams1: Seq[Seq[Any]] = (2001 to 3000).map(i => Seq(i, "name" + i))
-  SQL("insert into " + tableName + " (id, name) values (?, ?)").batch(batchParams1: _*).apply()
+  SQL("insert into emp (id, name) values (?, ?)").batch(batchParams1: _*).apply()
   // bind by name
   val batchParams2: Seq[Seq[(Symbol, Any)]] = (3001 to 4000).map(i => Seq('id -> i, 'name -> ("name" + i)))
-  SQL("insert into " + tableName + " (id, name) values ({id}, {name})").batchByName(batchParams2: _*).apply()
+  SQL("insert into emp (id, name) values ({id}, {name})").batchByName(batchParams2: _*).apply()
 }
 ```
 
