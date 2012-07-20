@@ -55,5 +55,5 @@ trait ExtendedUser { self: User =>
 
 }
 ```
-Of course it is not perfect, but shouldn't be so bad.
+Of course it is not perfect, but shouldn't be so bad as workaround.
 
