@@ -48,7 +48,7 @@ object User extends User with ExtendedUser
 'ExtendedUser' trait is the place for you to add new methods.
 
 ```scala
-trait Extended { self: User =>
+trait ExtendedUser { self: User =>
   
   def findByName(name: String)(implicit session: DBSession = AutoSession): Option[User] = {
   ...
