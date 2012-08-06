@@ -158,7 +158,60 @@ DB autoCommit { implicit session =>
 Before calling `#apply` method, the SQL statement has not been executed yet. In other words, the part of `SQL` in advance of `#apply` method is always reusable. 
 
 
-## Operations
+## Mapping from WrappedResultSet
+
+Just simply define a `WrappedResultSet => A` function.
+
+```scala
+case class User(id: Long, name: Option[String])
+val * = (rs: WrappedResultSet) => User(id = rs.long("id"), name = Option(rs.string("name")))
+val users: List[User] = DB readOnly { implicit session =>
+  SQL("select * from users").map(*).list.apply()
+}
+```
+
+However, it is necessary to take care against `boolean`, `byte`, `double`, `float`, `int`, `long`, `short`.
+
+For instance, `scalikejdbc.WrappedResultSet#long(String)` returns not a `scala.Long` value but  `java.lang.Long` one. We purposely designed like that on consideration on nullable values that might be returned by `java.sql.ResultSet`.
+
+So using Int or Long values might cause a compile error as follows:
+
+```scala
+scala> val idOnly = (rs: WrappedResultSet) => rs.long("id")
+idOnly: scalikejdbc.WrappedResultSet => java.lang.Long = <function1>
+
+scala> val ids: List[Long] = DB readOnly { implicit s => SQL("select id from users").map(idOnly).list.apply() }
+<console>:11: error: type mismatch;
+ found   : List[java.lang.Long]
+ required: List[scala.Long]
+```
+
+In these cases, please explicitly define how to treat nullable values.
+
+```scala
+val idOnly = (rs: WrappedResultSet) => rs.longOpt("id").getOrElse(999L) // 999L if null
+
+val idOnly = (rs: WrappedResultSet) => rs.long("id").asInstanceOf[Long] // 0L if null
+```
+
+Also, the following code will throw a runtime exception due to the Scala runtime.
+
+```scala
+scala> val l: java.lang.Long = null
+l: java.lang.Long = null
+
+scala> val lopt: Option[Long] = Option(l)
+java.lang.NullPointerException
+	at scala.Predef$.Long2long(Predef.scala:304)
+	at .<init>(<console>:11)
+	at .<clinit>(<console>)
+	at .<init>(<console>:11)
+```
+
+For avoiding this problem, please use not `Option(rs.long("nullable_value"))` but `rs.longOpt("nullable_value")`.
+
+
+# Operations
 
 ### Query API
 
