@@ -175,7 +175,7 @@ val users: List[User] = DB readOnly { implicit session =>
 
 ただし `boolean`、`byte`、`double`、`float`、`int`、`long`、`short` については注意が必要です。
 
-例えば `scalikejdbc.WrappedResultSet#long(String)` からは `scala.Long` ではなく `java.lang.Long` が返ることに注意してください。これは nullable な値が返ることを考慮した意図的な仕様です。
+例えば `scalikejdbc.WrappedResultSet#long(String)` からは `scala.Long` ではなく `java.lang.Long` が返ることに注意してください。これは nullable な値が返ることを考慮して意図的にこのようにデザインしています。
 
 そのため、Int や Long をそのまま戻り値として扱う場合、以下のようにコンパイルエラーになることがあります。
 
@@ -197,7 +197,7 @@ val idOnly = (rs: WrappedResultSet) => rs.longOpt("id").getOrElse(999L) // null 
 val idOnly = (rs: WrappedResultSet) => rs.long("id").asInstanceOf[Long] // null のとき 0L
 ```
 
-また Scala の言語仕様上、以下のようなコードは実行時例外を throw します。
+また（ScalikeJDBC に限らず）Scala 実行環境で以下のようなコードは実行時例外を throw します。
 
 ```scala
 scala> val l: java.lang.Long = null
