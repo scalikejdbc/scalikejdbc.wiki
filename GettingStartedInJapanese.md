@@ -7,7 +7,7 @@
 https://github.com/seratch/scalikejdbc/blob/master/scalikejdbc-library/src/test/scala/BasicUsageSpec.scala
 
 
-## DB オブジェクトについて
+## DB オブジェクト
 
 `scalikejdbc.DB` はこのライブラリの基本的なクラスです。
 
