@@ -26,7 +26,7 @@ object User {}
 
 // left outer join query
 val usersWithGroup: List[(User, Option[Group])] = DB readOnly { implicit session =>
-  val columns = Seq(User.joinedColumnNames.inSQL + Group.joinedColumnNames.inSQL).mkString(",")
+  val columns = Seq(User.joinedColumnNames.inSQL, Group.joinedColumnNames.inSQL).mkString(",")
   val userWithGroupMapper = (rs: WrappedResultSet) => {
     val user: User = User.joined(rs)
     val group: Option[Group] = rs.longOpt(Group.joinedColumnNames.id).map(_ => Group.joined(rs))
