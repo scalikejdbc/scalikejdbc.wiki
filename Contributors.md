@@ -1,0 +1,11 @@
+## Pull Request
+
+- [Manabu Nakamura (@gakuzzzz)](https://github.com/gakuzzzz)
+- [Kenji Yoshida (@xuwei-k)](https://github.com/xuwei-k)
+
+## Issue Report or Feedback
+
+- [Aktau (@Aktau)](https://github.com/Aktau)
+- [janihur (@janihur)](https://github.com/janihur)
+- [Toshiyuki Takahashi (@tototoshi)](https://github.com/tototoshi)
+- [ys16 (@ys16)](https://github.com/ys16)
