@@ -11,3 +11,5 @@
 - [Advanced Usage](https://github.com/seratch/scalikejdbc/wiki/Advanced-Usage)
 
 - [Getting Started（日本語）](https://github.com/seratch/scalikejdbc/wiki/GettingStartedInJapanese)
+
+- [Contributors](https://github.com/seratch/scalikejdbc/wiki/Contributors)
