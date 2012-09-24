@@ -7,5 +7,6 @@
 
 - [Aktau (@Aktau)](https://github.com/Aktau)
 - [janihur (@janihur)](https://github.com/janihur)
+- [Cheong Chung Onn (@chungonn)](https://github.com/chungonn)
 - [Toshiyuki Takahashi (@tototoshi)](https://github.com/tototoshi)
 - [ys16 (@ys16)](https://github.com/ys16)
