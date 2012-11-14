@@ -164,15 +164,13 @@ Just simply define a `WrappedResultSet => A` function.
 
 ```scala
 case class User(id: Long, name: Option[String])
-val * = (rs: WrappedResultSet) => User(id = rs.long("id"), name = Option(rs.string("name")))
+val * = (rs: WrappedResultSet) => User(id = rs.long("id"), name = rs.stringOpt("name"))
 val users: List[User] = DB readOnly { implicit session =>
   SQL("select * from users").map(*).list.apply()
 }
 ```
 
-However, it is necessary to take care against `boolean`, `byte`, `double`, `float`, `int`, `long`, `short`. These values aren't nullable unlike Java.
-
-Please use `*Opt` methods such as `WrappedResultSet#intOpt(String)` for nullable values.
+However, it is necessary to take care against `boolean`, `byte`, `double`, `float`, `int`, `long`, `short`. These values aren't nullable unlike Java. Please use `*Opt` methods such as `WrappedResultSet#intOpt(String)` for nullable values.
 
 
 # Operations
