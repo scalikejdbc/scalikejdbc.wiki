@@ -173,45 +173,9 @@ val users: List[User] = DB readOnly { implicit session =>
 }
 ```
 
-ただし `boolean`、`byte`、`double`、`float`、`int`、`long`、`short` については注意が必要です。
+ただし `boolean`、`byte`、`double`、`float`、`int`、`long`、`short` については注意が必要です。Scala ではこれらの値は Java とは違って nullable ではありません。
 
-例えば `scalikejdbc.WrappedResultSet#long(String)` からは `scala.Long` ではなく `java.lang.Long` が返ることに注意してください。これは nullable な値が返ることを考慮して意図的にこのようにデザインしています。
-
-そのため、Int や Long をそのまま戻り値として扱う場合、以下のようにコンパイルエラーになることがあります。
-
-```scala
-scala> val idOnly = (rs: WrappedResultSet) => rs.long("id")
-idOnly: scalikejdbc.WrappedResultSet => java.lang.Long = <function1>
-
-scala> val ids: List[Long] = DB readOnly { implicit s => SQL("select id from users").map(idOnly).list.apply() }
-<console>:11: error: type mismatch;
- found   : List[java.lang.Long]
- required: List[scala.Long]
-```
-
-このようなケースには、万が一値が null だった場合にどうすべきかを明示して対応してください。
-
-```scala
-val idOnly = (rs: WrappedResultSet) => rs.longOpt("id").getOrElse(999L) // null のとき 999L
-
-val idOnly = (rs: WrappedResultSet) => rs.long("id").asInstanceOf[Long] // null のとき 0L
-```
-
-また（ScalikeJDBC に限らず）Scala 実行環境で以下のようなコードは実行時例外を throw します。
-
-```scala
-scala> val l: java.lang.Long = null
-l: java.lang.Long = null
-
-scala> val lopt: Option[Long] = Option(l)
-java.lang.NullPointerException
-	at scala.Predef$.Long2long(Predef.scala:304)
-	at .<init>(<console>:11)
-	at .<clinit>(<console>)
-	at .<init>(<console>:11)
-```
-
-この問題を回避するために `Option(rs.long("nullable_value"))` は避けて `rs.longOpt("nullable_value")` を使うようにしてください。
+nullable な値に対しては `WrappedResultSet#intOpt(String)` のような `*Opt` メソッドを使用してください。
 
 
 ## オペレーション
