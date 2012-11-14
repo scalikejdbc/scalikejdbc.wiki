@@ -8,6 +8,8 @@
 
 - [Working with Play20](https://github.com/seratch/scalikejdbc/tree/master/scalikejdbc-play-plugin)
 
+- [StringSQLRunner](https://github.com/seratch/scalikejdbc/wiki/StringSQLRunner)
+
 - [Advanced Usage](https://github.com/seratch/scalikejdbc/wiki/Advanced-Usage)
 
 - [Getting Started（日本語）](https://github.com/seratch/scalikejdbc/wiki/GettingStartedInJapanese)
