@@ -1,0 +1,34 @@
+## What's StringSQLRunner?
+
+`scalikejdbc.StringSQLRunner` is an easy-to-use tool.
+
+### How to use
+
+Prepare `build.sbt`.
+
+```scala
+libraryDependencies ++= Seq(
+  "com.github.seratch" %% "scalikejdbc" % "[1.4,)",
+  "org.slf4j" % "slf4j-simple" % "1.7.2",
+  "org.hsqldb" % "hsqldb" % "[2,)"
+)
+
+initialCommands := """import scalikejdbc._
+import scalikejdbc.StringSQLRunner._
+Class.forName("org.hsqldb.jdbc.JDBCDriver")
+ConnectionPool.singleton("jdbc:hsqldb:file:db/test", "", "")
+"""
+```
+
+`sbt console` and run SQL. 
+
+```scala
+scala> "select * from users".run
+res0: List[Map[String,Any]] = List(Map(ID -> 1, NAME -> Andy), Map(ID -> 2, NAME -> Brian))
+
+scala> "insert into users values (3, 'Chris')".run
+res1: List[Map[String,Any]] = List(Map(RESULT -> false))
+
+scala> "select * from users".run
+res2: List[Map[String,Any]] = List(Map(ID -> 1, NAME -> Andy), Map(ID -> 2, NAME -> Brian), Map(ID -> 3, NAME -> Chris))
+```
