@@ -167,15 +167,13 @@ DB autoCommit { implicit session =>
 
 ```scala
 case class User(id: Long, name: Option[String])
-val * = (rs: WrappedResultSet) => User(id = rs.long("id"), name = Option(rs.string("name")))
+val * = (rs: WrappedResultSet) => User(id = rs.long("id"), name = rs.stringOpt("name"))
 val users: List[User] = DB readOnly { implicit session =>
   SQL("select * from users").map(*).list.apply()
 }
 ```
 
-ただし `boolean`、`byte`、`double`、`float`、`int`、`long`、`short` については注意が必要です。Scala ではこれらの値は Java とは違って nullable ではありません。
-
-nullable な値に対しては `WrappedResultSet#intOpt(String)` のような `*Opt` メソッドを使用してください。
+ただし `boolean`、`byte`、`double`、`float`、`int`、`long`、`short` については注意が必要です。Scala ではこれらの値は Java とは違って nullable ではありません。nullable な値に対しては `WrappedResultSet#intOpt(String)` のような `*Opt` メソッドを使用してください。
 
 
 ## オペレーション
