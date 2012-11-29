@@ -1,4 +1,3 @@
-
 ## Checking the actual SQL and timing
 
 Using LogginSQLAndTime feature, you can check the actual SQL(not exactly) and time.
@@ -21,27 +20,27 @@ GlobalSettings.loggingSQLAndTime = LoggingSQLAndTimeSettings(
 For example, logging as follows:
 
 ```
-[warn] s.StatementExecutor$$anon$1 - SQL execution completed
+[debug] s.StatementExecutor$$anon$1 - SQL execution completed
 
   [Executed SQL]
-   select * from user; (3489 ms)
+   select * from user where email = 'guillaume@sample.com'; (0 ms)
 
   [Stack Trace]
     ...
-    scalikejdbc.StatementExecutor.executeQuery(StatementExecutor.scala:168)
-    scalikejdbc.DBSession$$anonfun$list$1.apply(DBSession.scala:74)
-    scalikejdbc.DBSession$$anonfun$list$1.apply(DBSession.scala:73)
-    scalikejdbc.LoanPattern$.using(LoanPattern.scala:29)
-    scalikejdbc.package$.using(package.scala:12)
-    scalikejdbc.DBSession.list(DBSession.scala:72)
-    scalikejdbc.SQLToList.apply(SQL.scala:112)
-    models.User$$anonfun$findAll$1.apply(User.scala:36)
-    models.User$$anonfun$findAll$1.apply(User.scala:35)
-    scalikejdbc.DB$$anonfun$readOnly$2.apply(DB.scala:177)
-    scalikejdbc.DB$$anonfun$readOnly$2.apply(DB.scala:176)
-    scalikejdbc.LoanPattern$.using(LoanPattern.scala:29)
-    scalikejdbc.package$.using(package.scala:12)
-    scalikejdbc.DB.readOnly(DB.scala:176)
-    scalikejdbc.DB$$anonfun$readOnly$1.apply(DB.scala:37)
+    models.User$.findByEmail(User.scala:26)
+    controllers.Projects$$anonfun$index$1$$anonfun$apply$1$$anonfun$apply$2.apply(Projects.scala:20)
+    controllers.Projects$$anonfun$index$1$$anonfun$apply$1$$anonfun$apply$2.apply(Projects.scala:19)
+    controllers.Secured$$anonfun$IsAuthenticated$3$$anonfun$apply$3.apply(Application.scala:88)
+    controllers.Secured$$anonfun$IsAuthenticated$3$$anonfun$apply$3.apply(Application.scala:88)
+    play.api.mvc.Action$$anon$1.apply(Action.scala:170)
+    play.api.mvc.Security$$anonfun$Authenticated$1.apply(Security.scala:55)
+    play.api.mvc.Security$$anonfun$Authenticated$1.apply(Security.scala:53)
+    play.api.mvc.Action$$anon$1.apply(Action.scala:170)
+    play.core.ActionInvoker$$anonfun$receive$1$$anonfun$6.apply(Invoker.scala:126)
+    play.core.ActionInvoker$$anonfun$receive$1$$anonfun$6.apply(Invoker.scala:126)
+    play.utils.Threads$.withContextClassLoader(Threads.scala:17)
+    play.core.ActionInvoker$$anonfun$receive$1.apply(Invoker.scala:125)
+    play.core.ActionInvoker$$anonfun$receive$1.apply(Invoker.scala:115)
+    akka.actor.Actor$class.apply(Actor.scala:318)
     ...
 ```
