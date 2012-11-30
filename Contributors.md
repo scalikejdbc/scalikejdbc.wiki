@@ -3,6 +3,7 @@
 - [Manabu Nakamura (@gakuzzzz)](https://github.com/gakuzzzz)
 - [Kenji Yoshida (@xuwei-k)](https://github.com/xuwei-k)
 - [Toshiyuki Takahashi (@tototoshi)](https://github.com/tototoshi)
+- [Chris Birchall (@cb372)](https://github.com/cb372)
 
 ## Issue Report or Feedback
 
