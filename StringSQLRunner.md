@@ -26,9 +26,15 @@ ConnectionPool.singleton("jdbc:hsqldb:file:db/test", "", "")
 scala> "select * from members".run
 res0: List[Map[String,Any]] = List(Map(ID -> 1, NAME -> Andy), Map(ID -> 2, NAME -> Brian))
 
-scala> "insert into members values (3, 'Chris')".run
-res1: List[Map[String,Any]] = List(Map(RESULT -> false))
+scala> "insert into members values (3, 'Chris')".run.as[Boolean]
+res1: Boolean = false
 
 scala> "select * from members".run
 res2: List[Map[String,Any]] = List(Map(ID -> 1, NAME -> Andy), Map(ID -> 2, NAME -> Brian), Map(ID -> 3, NAME -> Chris))
+
+scala> "select count(1) from members".as[Long]
+res3: Long = 123
+
+scala> "select group_id from members where id = 1".asOption[Long]
+res4: Option[Int] = Some(111)
 ```
