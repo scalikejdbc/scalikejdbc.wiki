@@ -32,9 +32,12 @@ res1: Boolean = false
 scala> "select * from members".run
 res2: List[Map[String,Any]] = List(Map(ID -> 1, NAME -> Andy), Map(ID -> 2, NAME -> Brian), Map(ID -> 3, NAME -> Chris))
 
+scala> "select distinct group_id from members".asList[Int]
+res3: List[Int] = List(1,2,3)
+
 scala> "select count(1) from members".as[Long]
-res3: Long = 123
+res4: Long = 123
 
 scala> "select group_id from members where id = 1".asOption[Long]
-res4: Option[Int] = Some(111)
+res5: Option[Int] = Some(111)
 ```
