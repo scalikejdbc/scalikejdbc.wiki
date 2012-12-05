@@ -166,10 +166,10 @@ DB autoCommit { implicit session =>
 シンプルに `WrappedResultSet => A` の関数を定義するだけです。
 
 ```scala
-case class User(id: Long, name: Option[String])
-val * = (rs: WrappedResultSet) => User(id = rs.long("id"), name = rs.stringOpt("name"))
-val users: List[User] = DB readOnly { implicit session =>
-  SQL("select * from users").map(*).list.apply()
+case class Member(id: Long, name: Option[String])
+val * = (rs: WrappedResultSet) => Member(id = rs.long("id"), name = rs.stringOpt("name"))
+val members: List[Member] = DB readOnly { implicit session =>
+  SQL("select * from members").map(*).list.apply()
 }
 ```
 
@@ -394,7 +394,7 @@ try {
 
 ```scala
 SQL("""
-insert into user (
+insert into members (
   id,
   email,
   name,
@@ -444,20 +444,20 @@ SQL("insert into company values (/*'id*/1, /*'name*/'Oracle')")
 `AutoSession` が渡された場合 `DB readOnly { session => ... }` (`#executeQuery()` の場合) や `DB autoCommit { session => ... }` (`#exeute()` や `#executeUpdate()` の場合) が内部的に実行されます。
 
 ```scala
-def find(id: Long)(implicit session: DBSession = AutoSession): Option[User] = {
-  SQL("select * from user where id = ?").bind(id).map(*).single.apply() 
+def find(id: Long)(implicit session: DBSession = AutoSession): Option[Member] = {
+  SQL("select * from members where id = ?").bind(id).map(*).single.apply() 
 }
 ```
 
 上記は、以下と同じ挙動になります。
 
 ```scala
-def find(id: Long)(implicit session: DBSession = AutoSession): Option[User] = {
+def find(id: Long)(implicit session: DBSession = AutoSession): Option[Member] = {
   session match {
     case AutoSession => DB readOnly { implicit s => 
-        SQL("select * from user where id = ?").bind(id).map(*).single.apply()
+        SQL("select * from members where id = ?").bind(id).map(*).single.apply()
       }
-    case _ => SQL("select * from user where id = ?").bind(id).map(*).single.apply() 
+    case _ => SQL("select * from members where id = ?").bind(id).map(*).single.apply() 
   }
 }
 ```
@@ -465,21 +465,21 @@ def find(id: Long)(implicit session: DBSession = AutoSession): Option[User] = {
 以下は `AutoSession` をうまく使ったサンプル例です。
 
 ```scala
-User.find(123) // AutoSession
+Member.find(123) // AutoSession
 
 DB localTx { implicit session =>
-  User.findByName("Alice").foreach { user => 
-    user.copy(something = "wrong").save() 
+  Member.findByName("Alice").foreach { member => 
+    member.copy(something = "wrong").save() 
   } 
-  val mightBeUpdated = User.find(123) // localTx ブロックのトランザクション内で実行されている、 AutoSession ではない
+  val mightBeUpdated = Member.find(123) // localTx ブロックのトランザクション内で実行されている、 AutoSession ではない
 }
 ```
 
 `NamedDB` で同じことをやりたい場合は `NamedAutoSession` を使ってください。
 
 ```scala
-def find(id: Long)(implicit session: DBSession = NamedAutoSession('secondary)): Option[User] = {
-  SQL("select * from user where id = ?").bind(id).map(*).single.apply() 
+def find(id: Long)(implicit session: DBSession = NamedAutoSession('secondary)): Option[Member] = {
+  SQL("select * from members where id = ?").bind(id).map(*).single.apply() 
 }
 ```
 
