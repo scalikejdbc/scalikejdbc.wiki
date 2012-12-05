@@ -10,6 +10,8 @@
 
 - [StringSQLRunner](https://github.com/seratch/scalikejdbc/wiki/StringSQLRunner)
 
+- [Testing with ConnectionPoolContext](https://github.com/seratch/scalikejdbc/wiki/TestingWithConnectionPoolContext)
+
 - [Advanced Usage](https://github.com/seratch/scalikejdbc/wiki/Advanced-Usage)
 
 - [Getting Started（日本語）](https://github.com/seratch/scalikejdbc/wiki/GettingStartedInJapanese)
