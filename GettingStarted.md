@@ -163,10 +163,10 @@ Before calling `#apply` method, the SQL statement has not been executed yet. In 
 Just simply define a `WrappedResultSet => A` function.
 
 ```scala
-case class User(id: Long, name: Option[String])
-val * = (rs: WrappedResultSet) => User(id = rs.long("id"), name = rs.stringOpt("name"))
-val users: List[User] = DB readOnly { implicit session =>
-  SQL("select * from users").map(*).list.apply()
+case class Member(id: Long, name: Option[String])
+val * = (rs: WrappedResultSet) => Member(id = rs.long("id"), name = rs.stringOpt("name"))
+val members: List[Member] = DB readOnly { implicit session =>
+  SQL("select * from members").map(*).list.apply()
 }
 ```
 
@@ -394,7 +394,7 @@ If some of the passed names by `#bindByName` are not used, or `#bind` is used al
 
 ```scala
 SQL("""
-insert into user (
+insert into members (
   id,
   email,
   name,
@@ -444,20 +444,20 @@ SQL("insert into company values (/*'id*/1, /*'name*/'Oracle')")
 When `AutoSession` is passed, `DB readOnly { session => ... }` (for `#executeQuery()`) or `DB autoCommit { session => ... }` (for `#exeute()` and `#executeUpdate()`) will be executed internally.
 
 ```scala
-def find(id: Long)(implicit session: DBSession = AutoSession): Option[User] = {
-  SQL("select * from user where id = ?").bind(id).map(*).single.apply() 
+def find(id: Long)(implicit session: DBSession = AutoSession): Option[Member] = {
+  SQL("select * from members where id = ?").bind(id).map(*).single.apply() 
 }
 ```
 
 Above means this:
 
 ```scala
-def find(id: Long)(implicit session: DBSession = AutoSession): Option[User] = {
+def find(id: Long)(implicit session: DBSession = AutoSession): Option[Member] = {
   session match {
     case AutoSession => DB readOnly { implicit s => 
-        SQL("select * from user where id = ?").bind(id).map(*).single.apply()
+        SQL("select * from members where id = ?").bind(id).map(*).single.apply()
       }
-    case _ => SQL("select * from user where id = ?").bind(id).map(*).single.apply() 
+    case _ => SQL("select * from members where id = ?").bind(id).map(*).single.apply() 
   }
 }
 ```
@@ -465,21 +465,21 @@ def find(id: Long)(implicit session: DBSession = AutoSession): Option[User] = {
 The following is an example using `AutoSession` efficiently:
 
 ```scala
-User.find(123) // AutoSession
+Member.find(123) // AutoSession
 
 DB localTx { implicit session =>
-  User.findByName("Alice").foreach { user => 
-    user.copy(something = "wrong").save() 
+  Member.findByName("Alice").foreach { member => 
+    member.copy(something = "wrong").save() 
   } 
-  val mightBeUpdated = User.find(123) // in the transaction which is provided by the localTx block
+  val mightBeUpdated = Member.find(123) // in the transaction which is provided by the localTx block
 }
 ```
 
 If you want to do the same with `NamedDB`, use `NamedAutoSession` as follows.
 
 ```scala
-def find(id: Long)(implicit session: DBSession = NamedAutoSession('secondary)): Option[User] = {
-  SQL("select * from user where id = ?").bind(id).map(*).single.apply() 
+def find(id: Long)(implicit session: DBSession = NamedAutoSession('secondary)): Option[Member] = {
+  SQL("select * from members where id = ?").bind(id).map(*).single.apply() 
 }
 ```
 
