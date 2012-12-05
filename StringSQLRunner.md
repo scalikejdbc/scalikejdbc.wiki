@@ -23,12 +23,12 @@ ConnectionPool.singleton("jdbc:hsqldb:file:db/test", "", "")
 `sbt console` and run SQL. 
 
 ```scala
-scala> "select * from users".run
+scala> "select * from members".run
 res0: List[Map[String,Any]] = List(Map(ID -> 1, NAME -> Andy), Map(ID -> 2, NAME -> Brian))
 
-scala> "insert into users values (3, 'Chris')".run
+scala> "insert into members values (3, 'Chris')".run
 res1: List[Map[String,Any]] = List(Map(RESULT -> false))
 
-scala> "select * from users".run
+scala> "select * from members".run
 res2: List[Map[String,Any]] = List(Map(ID -> 1, NAME -> Andy), Map(ID -> 2, NAME -> Brian), Map(ID -> 3, NAME -> Chris))
 ```
