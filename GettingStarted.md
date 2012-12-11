@@ -125,7 +125,7 @@ val name: Option[String] = DB readOnly { session =>
 }
 ```
 
-The following are some usage exmaples:
+The following are some usage examples:
 
 ```scala
 import scalikejdbc._
