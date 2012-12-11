@@ -8,7 +8,7 @@ https://github.com/seratch/scalikejdbc/blob/master/scalikejdbc-library/src/test/
 
 ## Getting started with DB blocks
 
-`scalikejdbc.DB` is the basic class in using this library. This classs manages connections and transactions.
+`scalikejdbc.DB` is the basic class in using this library. This class manages connections and transactions.
 
 
 ### Connection management
