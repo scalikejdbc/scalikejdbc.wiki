@@ -6,7 +6,7 @@
 - [Chris Birchall (@cb372)](https://github.com/cb372)
 - [rabitarochan (@rabitarochan)](https://github.com/rabitarochan)
 
-## Issue Report or Feedback
+## Issue Report, Wiki maintenance or any feedback
 
 - [Aktau (@Aktau)](https://github.com/Aktau)
 - [janihur (@janihur)](https://github.com/janihur)
@@ -14,3 +14,4 @@
 - [Masahito Nakamura (@masahitojp)](https://github.com/masahitojp)
 - [Toshiyuki Takahashi (@tototoshi)](https://github.com/tototoshi)
 - [ys16 (@ys16)](https://github.com/ys16)
+- [Simon Andersson (@ramn)](https://github.com/ramn)
