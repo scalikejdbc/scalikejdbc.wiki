@@ -253,7 +253,7 @@ db withinTx { implicit session =>
     .update.apply() 
 }
 
-val id: Long = db withTx { implicit session =>
+val id: Long = db withinTx { implicit session =>
   SQL("insert into emp (name, created_at) values (?, ?)")
     .bind("bar", new java.util.Date)
     .updateAndReturnGeneratedKey.apply() 
