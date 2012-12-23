@@ -503,8 +503,6 @@ def find(id: Long)(implicit session: DBSession = NamedAutoSession('secondary)): 
 
 The following is an example with `javax.servlet.Filter` which provides thread-local transactions.
 
-for details at https://github.com/seratch/scalikejdbc/tree/master/src/test/scala/snippet/unfiltered.scala
-
 ```scala
 class TxFilter extends Filter {
 
