@@ -465,13 +465,26 @@ def find(id: Long)(implicit session: DBSession = AutoSession): Option[Member] = 
 The following is an example using `AutoSession` efficiently:
 
 ```scala
-Member.find(123) // AutoSession
+object Member {
+  def find(id: Long)(implicit session: DBSession = AutoSession): Option[Member] = {
+    SQL("select * from members where id = ?").bind(id).map(*).single.apply() 
+  }
+  def setProfileVerified(member: Member)(implicit session: DBSession = AutoSession) = {
+    SQL("update members set profile_verified = true where id = ?").bind(id).update.apply()
+  }
+}
+
+Member.find(id) // new read-only session provided by AutoSession
+
+Member.setProfileVerified(member) // new auto-commit session provided by AutoSession
 
 DB localTx { implicit session =>
-  Member.findByName("Alice").foreach { member => 
-    member.copy(something = "wrong").save() 
+  // transaction start
+  Member.findByName(name).foreach { member => 
+    member.setProfileVerified(member)
   } 
-  val mightBeUpdated = Member.find(123) // in the transaction which is provided by the localTx block
+  val mightBeUpdated = Member.find(123) 
+  // transaction end
 }
 ```
 
