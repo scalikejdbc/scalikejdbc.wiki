@@ -7,7 +7,7 @@
 https://github.com/seratch/scalikejdbc/blob/master/scalikejdbc-library/src/test/scala/BasicUsageSpec.scala
 
 
-## DB オブジェクト
+## scalikejdbc.DB
 
 `scalikejdbc.DB` はこのライブラリの基本的なクラスです。
 
@@ -502,8 +502,6 @@ def find(id: Long)(implicit session: DBSession = NamedAutoSession('secondary)): 
 ### TxFilter の例
 
 以下は `javax.servlet.Filter` を使ってスレッドローカルなトランザクション制御を提供するサンプル例です。
-
-より詳細については https://github.com/seratch/scalikejdbc/tree/master/src/test/scala/snippet/unfiltered.scala をご覧ください。
 
 ```scala
 class TxFilter extends Filter {
