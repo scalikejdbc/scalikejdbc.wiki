@@ -4,7 +4,8 @@
 - [Kenji Yoshida (@xuwei-k)](https://github.com/xuwei-k)
 - [Toshiyuki Takahashi (@tototoshi)](https://github.com/tototoshi)
 - [Chris Birchall (@cb372)](https://github.com/cb372)
-- [rabitarochan (@rabitarochan)](https://github.com/rabitarochan)
+- [Kengo Asamizu (@rabitarochan)](https://github.com/rabitarochan)
+- [Michal Bernhard (@michalbcz)](https://github.com/michalbcz)
 
 ## Issue Report, Wiki maintenance or any feedback
 
