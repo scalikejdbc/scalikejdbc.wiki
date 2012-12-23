@@ -566,19 +566,3 @@ ScalikeJDBC works with Play framework(2.x).
 https://github.com/playframework/Play20
 
 https://github.com/seratch/scalikejdbc-play-plugin
-
-
-ScalikeJDBC works fine with Anorm API in `*WithConnection` blocks.
-
-```scala
-import anorm._
-import anorm.SqlParser._
-
-case class Emp(id: Int, name: Option[String])
-
-DB localTxWithConnection { implicit conn =>
-  val allColumns = get[Int]("id") ~ get[Option[String]]("name") map { case id ~ name => Emp(id, name) }
-  val empOpt: Option[Emp] = SQL("select * from emp where id = {id}").on('id -> 1).as(allColumns.singleOpt)
-  val emps: List[Emp] = SQL("select * from emp").as(allColumns.*)
-}
-```
