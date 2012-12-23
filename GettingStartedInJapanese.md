@@ -465,13 +465,26 @@ def find(id: Long)(implicit session: DBSession = AutoSession): Option[Member] = 
 以下は `AutoSession` をうまく使ったサンプル例です。
 
 ```scala
-Member.find(123) // AutoSession
+object Member {
+  def find(id: Long)(implicit session: DBSession = AutoSession): Option[Member] = {
+    SQL("select * from members where id = ?").bind(id).map(*).single.apply() 
+  }
+  def setProfileVerified(member: Member)(implicit session: DBSession = AutoSession) = {
+    SQL("update members set profile_verified = true where id = ?").bind(id).update.apply()
+  }
+}
+
+Member.find(id) // 新しい read-only セッション
+
+Member.setProfileVerified(member) // 新しい auto-commit セッション
 
 DB localTx { implicit session =>
-  Member.findByName("Alice").foreach { member => 
-    member.copy(something = "wrong").save() 
+  // トランザクション開始
+  Member.findByName(name).foreach { member => 
+    member.setProfileVerified(member)
   } 
-  val mightBeUpdated = Member.find(123) // localTx ブロックのトランザクション内で実行されている、 AutoSession ではない
+  val mightBeUpdated = Member.find(123) 
+  // トランザクション終了
 }
 ```
 
@@ -553,19 +566,3 @@ ScalikeJDBC は Play framework(2.x) アプリケーションでも使うこと�
 https://github.com/playframework/Play20
 
 https://github.com/seratch/scalikejdbc-play-plugin
-
-
-ScalikeJDBC は `*WithConnection` ブロック内であれば、スムーズに Anorm API を使えます。
-
-```scala
-import anorm._
-import anorm.SqlParser._
-
-case class Emp(id: Int, name: Option[String])
-
-DB localTxWithConnection { implicit conn =>
-  val allColumns = get[Int]("id") ~ get[Option[String]]("name") map { case id ~ name => Emp(id, name) }
-  val empOpt: Option[Emp] = SQL("select * from emp where id = {id}").on('id -> 1).as(allColumns.singleOpt)
-  val emps: List[Emp] = SQL("select * from emp").as(allColumns.*)
-}
-```
