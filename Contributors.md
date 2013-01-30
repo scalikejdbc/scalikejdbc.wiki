@@ -16,3 +16,5 @@
 - [Toshiyuki Takahashi (@tototoshi)](https://github.com/tototoshi)
 - [ys16 (@ys16)](https://github.com/ys16)
 - [Simon Andersson (@ramn)](https://github.com/ramn)
+- [malsmith (@malsmith)](https://github.com/malsmith)
+- [Jim Hunziker (@landtuna)](https://github.com/landtuna)
