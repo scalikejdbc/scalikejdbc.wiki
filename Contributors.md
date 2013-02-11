@@ -18,3 +18,4 @@
 - [Simon Andersson (@ramn)](https://github.com/ramn)
 - [malsmith (@malsmith)](https://github.com/malsmith)
 - [Jim Hunziker (@landtuna)](https://github.com/landtuna)
+- [opoppon (@opoppon)](https://github.com/opoppon)
