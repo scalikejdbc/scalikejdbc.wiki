@@ -563,4 +563,4 @@ ScalikeJDBC works with Play framework(2.x).
 
 https://github.com/playframework/Play20
 
-https://github.com/seratch/scalikejdbc-play-plugin
+https://github.com/seratch/scalikejdbc/tree/master/scalikejdbc-play-plugin
