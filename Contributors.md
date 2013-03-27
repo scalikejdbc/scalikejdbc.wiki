@@ -19,3 +19,4 @@
 - [malsmith (@malsmith)](https://github.com/malsmith)
 - [Jim Hunziker (@landtuna)](https://github.com/landtuna)
 - [opoppon (@opoppon)](https://github.com/opoppon)
+- [Seitaro Yuuki (@hexx)](https://github.com/hexx)
