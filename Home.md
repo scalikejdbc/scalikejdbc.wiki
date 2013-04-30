@@ -2,6 +2,8 @@
 
 - [Getting Started](https://github.com/seratch/scalikejdbc/wiki/GettingStarted)
 
+- [SQLInterpolation](https://github.com/seratch/scalikejdbc/wiki/SQLInterpolation)
+
 - [Logging SQL And Timing](https://github.com/seratch/scalikejdbc/wiki/LoggingSQLAndTime)
 
 - [Generating Models](https://github.com/seratch/scalikejdbc/tree/master/scalikejdbc-mapper-generator)
