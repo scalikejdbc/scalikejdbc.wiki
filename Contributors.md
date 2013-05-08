@@ -1,3 +1,9 @@
+## Commiters
+
+- [Kazuhiro Sera (@seratch)](https://github.com/seratch)
+- [Manabu Nakamura (@gakuzzzz)](https://github.com/gakuzzzz)
+- [Toshiyuki Takahashi (@tototoshi)](https://github.com/tototoshi)
+
 ## Pull Request
 
 - [Manabu Nakamura (@gakuzzzz)](https://github.com/gakuzzzz)
