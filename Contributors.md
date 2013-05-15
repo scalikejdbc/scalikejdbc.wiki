@@ -3,6 +3,7 @@
 - [Kazuhiro Sera (@seratch)](https://github.com/seratch)
 - [Manabu Nakamura (@gakuzzzz)](https://github.com/gakuzzzz)
 - [Toshiyuki Takahashi (@tototoshi)](https://github.com/tototoshi)
+- [Chris Birchall (@cb372)](https://github.com/cb372)
 
 ## Pull Request
 
@@ -27,3 +28,4 @@
 - [opoppon (@opoppon)](https://github.com/opoppon)
 - [Seitaro Yuuki (@hexx)](https://github.com/hexx)
 - [René Grüner Vangsgaard (@rvangsgaard)](https://github.com/rvangsgaard)
+- [Kengo Asamizu (@rabitarochan)](https://github.com/rabitarochan)
