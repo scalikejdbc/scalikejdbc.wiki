@@ -182,6 +182,107 @@ val members = sql"select ${m.result.*} from ${Member.as(m)}".map(Member(m)).list
 // select m.id as i_on_m, m.name as n_on_m from members m
 ```
 
+## Query DSL since 1.6.0
+
+Since version 1.6.0, Query DSL is newly added. It's much readable and typesafe DSL.
+
+You can re-write above example as follow. I believe this code is much simpler and quite understandable.
+
+```scala
+val id = 123
+
+val (m, g) = (GroupMember.syntax("m"), Group.syntax("g"))
+/*
+val groupMember: Option[GroupMember] = sql"""
+  select
+    ${m.result.*}, ${g.result.*}
+  from 
+    ${GroupMember.as(m)} left join ${Group.as(g)} on ${m.groupId} = ${g.id}
+  where 
+    ${m.id} = ${id}
+  """
+*/
+val groupMember: Option[GroupMember] = withSQL {
+  select
+    .from(GroupMember as m)
+    .leftJoin(Group as g).on(m.groupId, g.id)
+    .where.eq(m.id, id)
+}.map(GroupMember(m, g)).single.apply()
+```
+
+More example:
+
+```scala
+//val ids: List[Long] = sql"select ${m.result.id} from ${Member.as(m)} where ${m.gourpId} = 1"
+val ids: List[Long] = withSQL { select(m.result.id).from(Member as m).where.eq(m.groupId, 1) }
+  .map(rs => rs.long(m.resultName.id)).list.apply()
+
+val m = Member.syntax("m")
+//val members = sql"select ${m.result.*} from ${Member.as(m)}".map(Member(m)).list.apply()
+val members = withSQL { select.from(Member as m) }.map(Member(m)).list.apply()
+// or select.all(m).from(Member as m)
+```
+
+Join queries:
+
+```scala
+val orders: List[Order] = withSQL {
+  select
+    .from(Order as o)
+    .innerJoin(Product as p).on(o.productId, p.id)
+    .leftJoin(Account as a).on(o.accountId, a.id)
+    .where.eq(o.productId, 123)
+    .orderBy(o.id).desc
+    .limit(4)
+    .offset(0)
+}.map(Order(o, p, a)).list.apply()
+```
+
+Dynamic query building:
+
+```scala
+def findOrder(id: Long, accountRequired: Boolean) = withSQL {
+  select
+    .from[Order](Order as o)
+    .innerJoin(Product as p).on(o.productId, p.id)
+    .map { sql =>
+      if (accountRequired) sql.leftJoin(Account as a).on(o.accountId, a.id) else sql
+    }.where.eq(o.id, 13)
+}.map { rs => 
+  if (accountRequired) Order(o, p, a)(rs) else Order(o, p)(rs) 
+}.single.apply()
+```
+
+Sub-queries:
+
+```scala
+import SQLSyntax.{ sum, gt }
+val x = SubQuery.syntax("x").include(o, p)
+val preferredClients: List[(Int, Int)] = withSQL {
+  select(sqls"${x(o).accountId} id", sqls"${sum(x(p).price)} as amount")
+    .from { select.all(o, p).from(Order as o).innerJoin(Product as p).on(o.productId, p.id).as(x) }
+    .groupBy(x(o).accountId)
+    .having(gt(sum(x(p).price), 300))
+    .orderBy(sqls"amount")
+}.map(rs => (rs.int("id"), rs.int("amount"))).list.apply()
+```
+
+Update operations:
+
+```scala
+withSQL { insert.into(Member).values(1, "Alice", DateTime.now) }.update.apply()
+applyUpdate { insert.into(Member).values(2, "Bob", DateTime.now) }
+
+val c = Member.column
+applyUpdate { insert.into(Member).columns(c.id, c.name, c.createdAt).values(2, "Bob", DateTime.now) }
+
+withSQL { delete.from(Member).where.eq(c.id, 123) }.update.apply()
+withSQL { 
+  update(Member as m).set(m.name -> "Chris", m.updatedAt -> DateTime.now).where.eq(m.id, 2) 
+}.update.apply()
+```
+
+
 ## one-to-x APIs
 
 Basically, you can write all the mapping operations with using `#map` or `#foldLeft`. But ScalikeJDBC provides you some useful APIs to map results to objects.
@@ -201,16 +302,12 @@ object Member extends SQLSyntaxSupport[Member] {
 }
 
 val (g, m) = (Group.syntax, Member.syntax)
-val groups: List[Group] = sql"""
-  select 
-    ${g.result.*}, ${m.result.*} 
-  from 
-    ${Group.as(g)} left join ${Member.as(m)} on ${g.id} = ${m.groupId} 
-"""
-  .one(Group(g))
-  .toMany(Member.opt(m))
-  .map { (group, members) => group.copy(members = members) } 
-  .list.apply()
+val groups: List[Group] = withSQL {
+    select.from(Group as g).leftJoin(Member as m).on(g.id, m.groupId)
+}.one(Group(g))
+ .toMany(Member.opt(m))
+ .map { (group, members) => group.copy(members = members) } 
+ .list.apply()
 ```
 
 `one.toManies` supports 5 tables to join.
@@ -221,20 +318,17 @@ case class Member(id: Long, name: String)
 case class Eevnt(id: Long, name: String) { /* ... */ }
 
 val (g, m, e) = (Group.syntax, Member.syntax, Event.syntax)
-val groups: List[Group] = sql"""
-  select 
-    ${g.result.*}, ${m.result.*}, ${e.result.*}
-  from 
-    ${Group.as(g)} 
-      left join ${Member.as(m)} on ${g.id} = ${m.groupId} 
-      left join ${Event.as(e)} on ${g.id} = ${e.groupId} 
-"""
-  .one(Group(m))
-  .toManies(
-    rs => Member.opt(g)(rs), 
-    rs => Event(e)(rs))
-  .map { (group, members, events) => group.copy(members = members, events = events) }
-  .list.apply()
+val groups: List[Group] = withSQL {
+  select
+    .from(Group as g)
+    .leftJoin(Member as m).on(g.id, m.groupId)
+    .leftJoin(Event as e).on(g.id, e.groupId)
+}.one(Group(m))
+ .toManies(
+   rs => Member.opt(g)(rs), 
+   rs => Event(e)(rs))
+ .map { (group, members, events) => group.copy(members = members, events = events) }
+ .list.apply()
 ```
 
 ### one-to-one
@@ -246,16 +340,14 @@ case class Owner(id: Long, name: String)
 case class Group(id: Long, name: String, ownerId: Long, owner: Option[Owner] = None) { /* ... */ }
 
 val (g, o) = (Group.syntax, Owner.syntax)
-val groups: List[Group] = sql"""
-  select 
-    ${g.result.*}, ${o.result.*} 
-  from 
-    ${Group.as(g)} inner join ${Owner.as(o)} on ${g.ownerId} = ${o.id} 
-"""
-  .one(Group(g))
-  .toOne(Owner(o))
-  .map { (group, owner) => group.copy(owner = Some(owner)) }
-  .list.apply()
+val groups: List[Group] = withSQL {
+  select
+    .from(Group as g)
+    .innerJoin(Owner as o).on(g.ownerId, o.id)
+  }.one(Group(g))
+   .toOne(Owner(o))
+   .map { (group, owner) => group.copy(owner = Some(owner)) }
+   .list.apply()
 ```
 
 If you don't want to define `owner` as an optional value, use `#map` instead.
@@ -272,13 +364,9 @@ object Group extends SQLSyntaxSupport[Group] {
 }
 
 val (g, o) = (Group.syntax, Owner.syntax)
-val groups: List[Group] = sql"""
-  select 
-    ${g.result.*}, ${o.result.*} 
-  from 
-    ${Group.as(g)} inner join ${Owner.as(o)} on ${g.ownerId} = ${o.id} 
-"""
-  .map(Group(g, o)).list.apply()
+val groups: List[Group] = withSQL {
+  select.from(Group as g).innerJoin(Onwer as o).on(g.ownerId, o.id)
+}.map(Group(g, o)).list.apply()
 ```
 
 `one.toOptionalOne` for outer join queries.
@@ -288,16 +376,12 @@ case class Owner(id: Long, name: String)
 case class Group(id: Long, name: String, ownerId: Option[Long] = None, owner: Option[Owner] = None) { /* ... */ }
 
 val (g, o) = (Group.syntax, Owner.syntax)
-val groups: List[Group] = sql"""
+val groups: List[Group] = withSQL {
   select 
-    ${g.result.*}, ${o.result.*} 
-  from 
-    ${Group.as(g)} left join ${Owner.as(o)} on ${g.ownerId} = ${o.id} 
-"""
-  .one(Group(g))
-  .toOptionalOne(Owner.opt(o))
-  .map { (group, owner) => group.copy(owner = owner) }
-  .list.apply()
+    .from(Group as g).leftJoin(Onwer as o).on(g.ownerId, o.id)
+}.one(Group(g))
+ .toOptionalOne(Owner.opt(o))
+ .map { (group, owner) => group.copy(owner = owner) }
+ .list.apply()
 ```
-
 
