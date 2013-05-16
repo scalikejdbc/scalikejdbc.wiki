@@ -207,7 +207,7 @@ val groupMember: Option[GroupMember] = withSQL {
     .from(GroupMember as m)
     .leftJoin(Group as g).on(m.groupId, g.id)
     .where.eq(m.id, id)
-}.map(GroupMember(m, g)).single.apply()
+  }.map(GroupMember(m, g)).single.apply()
 ```
 
 More example:
@@ -235,7 +235,7 @@ val orders: List[Order] = withSQL {
     .orderBy(o.id).desc
     .limit(4)
     .offset(0)
-}.map(Order(o, p, a)).list.apply()
+  }.map(Order(o, p, a)).list.apply()
 ```
 
 Dynamic query building:
@@ -248,9 +248,9 @@ def findOrder(id: Long, accountRequired: Boolean) = withSQL {
     .map { sql =>
       if (accountRequired) sql.leftJoin(Account as a).on(o.accountId, a.id) else sql
     }.where.eq(o.id, 13)
-}.map { rs => 
-  if (accountRequired) Order(o, p, a)(rs) else Order(o, p)(rs) 
-}.single.apply()
+  }.map { rs => 
+    if (accountRequired) Order(o, p, a)(rs) else Order(o, p)(rs) 
+  }.single.apply()
 ```
 
 Sub-queries:
@@ -264,7 +264,7 @@ val preferredClients: List[(Int, Int)] = withSQL {
     .groupBy(x(o).accountId)
     .having(gt(sum(x(p).price), 300))
     .orderBy(sqls"amount")
-}.map(rs => (rs.int("id"), rs.int("amount"))).list.apply()
+  }.map(rs => (rs.int("id"), rs.int("amount"))).list.apply()
 ```
 
 Update operations:
@@ -304,10 +304,10 @@ object Member extends SQLSyntaxSupport[Member] {
 val (g, m) = (Group.syntax, Member.syntax)
 val groups: List[Group] = withSQL {
     select.from(Group as g).leftJoin(Member as m).on(g.id, m.groupId)
-}.one(Group(g))
- .toMany(Member.opt(m))
- .map { (group, members) => group.copy(members = members) } 
- .list.apply()
+  }.one(Group(g))
+   .toMany(Member.opt(m))
+   .map { (group, members) => group.copy(members = members) } 
+   .list.apply()
 ```
 
 `one.toManies` supports 5 tables to join.
@@ -323,12 +323,12 @@ val groups: List[Group] = withSQL {
     .from(Group as g)
     .leftJoin(Member as m).on(g.id, m.groupId)
     .leftJoin(Event as e).on(g.id, e.groupId)
-}.one(Group(m))
- .toManies(
-   rs => Member.opt(g)(rs), 
-   rs => Event(e)(rs))
- .map { (group, members, events) => group.copy(members = members, events = events) }
- .list.apply()
+  }.one(Group(m))
+   .toManies(
+     rs => Member.opt(g)(rs), 
+     rs => Event(e)(rs))
+   .map { (group, members, events) => group.copy(members = members, events = events) }
+   .list.apply()
 ```
 
 ### one-to-one
@@ -365,8 +365,8 @@ object Group extends SQLSyntaxSupport[Group] {
 
 val (g, o) = (Group.syntax, Owner.syntax)
 val groups: List[Group] = withSQL {
-  select.from(Group as g).innerJoin(Onwer as o).on(g.ownerId, o.id)
-}.map(Group(g, o)).list.apply()
+    select.from(Group as g).innerJoin(Onwer as o).on(g.ownerId, o.id)
+  }.map(Group(g, o)).list.apply()
 ```
 
 `one.toOptionalOne` for outer join queries.
@@ -377,11 +377,10 @@ case class Group(id: Long, name: String, ownerId: Option[Long] = None, owner: Op
 
 val (g, o) = (Group.syntax, Owner.syntax)
 val groups: List[Group] = withSQL {
-  select 
-    .from(Group as g).leftJoin(Onwer as o).on(g.ownerId, o.id)
-}.one(Group(g))
- .toOptionalOne(Owner.opt(o))
- .map { (group, owner) => group.copy(owner = owner) }
- .list.apply()
+  select.from(Group as g).leftJoin(Onwer as o).on(g.ownerId, o.id)
+  }.one(Group(g))
+   .toOptionalOne(Owner.opt(o))
+   .map { (group, owner) => group.copy(owner = owner) }
+   .list.apply()
 ```
 
