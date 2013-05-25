@@ -6,7 +6,7 @@
 
 - [Logging SQL And Timing](https://github.com/seratch/scalikejdbc/wiki/LoggingSQLAndTime)
 
-- [Generating Models](https://github.com/seratch/scalikejdbc/tree/master/scalikejdbc-mapper-generator)
+- [Generating Models](https://github.com/seratch/scalikejdbc/wiki/Generating-Models)
 
 - [Working with Play20](https://github.com/seratch/scalikejdbc/tree/master/scalikejdbc-play-plugin)
 
