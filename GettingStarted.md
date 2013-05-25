@@ -1,5 +1,17 @@
 # ScalikeJDBC - A thin JDBC wrapper in Scala
 
+## Use SQLInterpolation now!
+
+If you're using Scala 2.10 or higher, using SQLInterpolation and Query DSL are highly recommended. Please also take a look at these pages.
+
+https://github.com/seratch/scalikejdbc/wiki/SQLInterpolation
+
+https://github.com/seratch/scalikejdbc/wiki/Query-DSL-Reference
+
+Of course, this page is still useful to understand lower layer of ScalikeJDBC.
+
+
+
 ## Basic Usage
 
 Please see this sample:
