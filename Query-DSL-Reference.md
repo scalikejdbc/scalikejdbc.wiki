@@ -1,0 +1,188 @@
+# ScalikeJDBC Query DSL reference
+
+You can find some example here:
+
+https://github.com/seratch/scalikejdbc/blob/master/scalikejdbc-interpolation/src/test/scala/scalikejdbc/QueryInterfaceSpec.scala
+
+## What's Query DSL?
+
+Since version 1.6.0, Query DSL is newly added. It's much readable and typesafe DSL.
+
+You can re-write above example as follow. I believe this code is much simpler and quite understandable.
+
+```scala
+val id = 123
+
+val (m, g) = (GroupMember.syntax("m"), Group.syntax("g"))
+val groupMember: Option[GroupMember] = withSQL {
+  select
+    .from(GroupMember as m)
+    .leftJoin(Group as g).on(m.groupId, g.id)
+    .where.eq(m.id, id)
+  }.map(GroupMember(m, g)).single.apply()
+```
+
+More example:
+
+```scala
+val ids: List[Long] = withSQL { select(m.result.id).from(Member as m).where.eq(m.groupId, 1) }
+  .map(rs => rs.long(m.resultName.id)).list.apply()
+
+val m = Member.syntax("m")
+val members = withSQL { select.from(Member as m) }.map(Member(m)).list.apply()
+```
+
+### Join queries
+
+```scala
+val orders: List[Order] = withSQL {
+  select
+    .from(Order as o)
+    .innerJoin(Product as p).on(o.productId, p.id)
+    .leftJoin(Account as a).on(o.accountId, a.id)
+    .where.eq(o.productId, 123)
+    .orderBy(o.id).desc
+    .limit(4)
+    .offset(0)
+  }.map(Order(o, p, a)).list.apply()
+```
+
+`.on(o.productId, p.id)` is simply converted to `sqls"${o.productId} = ${p.id"`. If you need to write more complex condition to join tables, use `sqls` directly.
+
+```scala
+  .innerJoin(Product as p).on(sqls"${o.proudctId} = ${p.id} and ${o.deletedAt} is not null")
+```
+
+### Dynamic query building
+
+```scala
+def findOrder(id: Long, accountRequired: Boolean) = withSQL {
+  select
+    .from[Order](Order as o)
+    .innerJoin(Product as p).on(o.productId, p.id)
+    .map { sql =>
+      if (accountRequired) sql.leftJoin(Account as a).on(o.accountId, a.id) else sql
+    }.where.eq(o.id, 13)
+  }.map { rs => 
+    if (accountRequired) Order(o, p, a)(rs) else Order(o, p)(rs) 
+  }.single.apply()
+```
+
+If you just need to append optional conditions, `dynamicAndConditions` and `dynamicOrConditons` are useful.
+
+```scala
+val (productId, accountId) = (Some(1), None)
+val ids = withSQL {
+  select(o.result.id).from(Order as o)
+    .where
+    .dynamicAndConditions(
+      productId.map(id => sqls.eq(o.productId, id)),
+      accountId.map(id => sqls.eq(o.accountId, id))
+    )
+    .orderBy(o.id)
+}.map(_.int(1)).list.apply()
+```
+
+### in clause
+
+```scala
+val inClauseResults = withSQL {
+  select
+    .from(Order as o)
+    .where.in(o.id, Seq(1, 2,3))
+}.map(Order(o)).list.apply()
+```
+
+### exists/notExists clause
+
+```scala
+withSQL {
+  select(a.id)
+    .from(Account as a)
+    .where.exists(select.from(Order as o).where.eq(o.accountId, a.id))
+}.map(_.int(1)).list.apply()
+```
+
+It's also possible to pass `sqls` values.
+
+```scala
+withSQL {
+  select(a.id)
+    .from(Account as a)
+    .where.notExists(sqls"select ${o.id} from ${Order as o} where ${o.accountId} = ${a.id}")
+}.map(_.int(1)).list.apply()
+```
+
+### distinct count
+
+```scala
+import sqls.{ distinct, count }
+val productCount = withSQL {
+  select(count(distinct(o.productId))).from(Order as o)
+}.map(_.int(1)).single.apply().get
+```
+
+`sqls` is alias for `SQLSyntax` object (enabled when you import `scalikejdbc.SQLInterpolation._`.). Methods that are defined on `object SQLSyntax` is available everywhere.
+
+https://github.com/seratch/scalikejdbc/blob/master/scalikejdbc-interpolation-core/src/main/scala/scalikejdbc/interpolation/SQLSyntax.scala
+
+### group by queries
+
+```scala
+import sqls.count
+withSQL {
+  select(o.accountId, count)
+    .from(Order as o)
+    .where.isNotNull(o.accountId)
+    .groupBy(o.accountId)
+}.map(rs => (rs.int(1), rs.int(2))).list.apply()
+```
+
+### union, unionAll queries
+
+```scala
+withSQL {
+  select(a.id)
+    .from(Account as a)
+    .union(select(p.id).from(Product as p))
+    //.unionAll(select(p.id).from(Product as p))
+}.map(_.int(1)).list.apply()
+```
+
+### Sub-queries
+
+```scala
+import SQLSyntax.{ sum, gt }
+val x = SubQuery.syntax("x").include(o, p)
+val preferredClients: List[(Int, Int)] = withSQL {
+  select(sqls"${x(o).accountId} id", sqls"${sum(x(p).price)} as amount")
+    .from { select.all(o, p).from(Order as o).innerJoin(Product as p).on(o.productId, p.id).as(x) }
+    .groupBy(x(o).accountId)
+    .having(gt(sum(x(p).price), 300))
+    .orderBy(sqls"amount")
+  }.map(rs => (rs.int("id"), rs.int("amount"))).list.apply()
+```
+
+### Insert
+
+```scala
+withSQL { insert.into(Member).values(1, "Alice", DateTime.now) }.update.apply()
+applyUpdate { insert.into(Member).values(2, "Bob", DateTime.now) }
+
+val c = Member.column
+applyUpdate { insert.into(Member).columns(c.id, c.name, c.createdAt).values(2, "Bob", DateTime.now) }
+```
+
+### Delete
+
+```scala
+withSQL { delete.from(Member).where.eq(c.id, 123) }.update.apply()
+```
+
+### Update
+
+```scala
+withSQL { 
+  update(Member as m).set(m.name -> "Chris", m.updatedAt -> DateTime.now).where.eq(m.id, 2) 
+}.update.apply()
+```
