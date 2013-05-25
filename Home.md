@@ -4,6 +4,7 @@
 
 - [Getting Started](https://github.com/seratch/scalikejdbc/wiki/GettingStarted)
 - [SQLInterpolation](https://github.com/seratch/scalikejdbc/wiki/SQLInterpolation)
+- [Test Support](https://github.com/seratch/scalikejdbc/wiki/Test-Support)
 - [Logging SQL And Timing](https://github.com/seratch/scalikejdbc/wiki/LoggingSQLAndTime)
 - [Generating Models](https://github.com/seratch/scalikejdbc/wiki/Generating-Models)
 
