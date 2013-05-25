@@ -19,6 +19,7 @@
 
 - [StringSQLRunner](https://github.com/seratch/scalikejdbc/wiki/StringSQLRunner)
 - [dbconsole](https://github.com/seratch/scalikejdbc/wiki/dbconsole)
+- [scalikejdbc-batch.g8](https://github.com/tototoshi/scalikejdbc-batch.g8)
 
 ## Other topics
 
