@@ -1,6 +1,10 @@
-# Advanced Usage
+# Advanced Usage for Scala 2.9 users
 
-Some advanced techniques for ScalikeJDBC users.
+[CAUTION] these techniques are already too old style. Please take a look at these pages.
+
+https://github.com/seratch/scalikejdbc/wiki/SQLInterpolation
+
+https://github.com/seratch/scalikejdbc/wiki/Query-DSL-Reference
 
 ## Where in clause
 
