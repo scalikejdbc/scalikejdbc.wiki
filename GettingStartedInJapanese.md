@@ -1,4 +1,14 @@
-# ScalikeJDBC - Wrapped JDBC for Scala
+# ScalikeJDBC Getting Started
+
+## SQLInterpolation を使ってください
+
+もし Scala 2.10 かそれ以降のバージョンを使っているのであれば SQLInterpolation と Query DSL をお使いいただく事を強くお勧めいたします。こちらのページもご覧ください。
+
+https://github.com/seratch/scalikejdbc/wiki/SQLInterpolation
+
+https://github.com/seratch/scalikejdbc/wiki/Query-DSL-Reference
+
+もちろん、このページも依然として ScalikeJDBC のより低レイヤーを理解するために有用ですが。
 
 ## 基本的な使い方
 
