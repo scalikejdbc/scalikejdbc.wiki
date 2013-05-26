@@ -19,7 +19,7 @@ GlobalSettings.loggingSQLAndTime = LoggingSQLAndTimeSettings(
 
 For example, logging as follows:
 
-```
+```scala
 [debug] s.StatementExecutor$$anon$1 - SQL execution completed
 
   [Executed SQL]
@@ -43,4 +43,23 @@ For example, logging as follows:
     play.core.ActionInvoker$$anonfun$receive$1.apply(Invoker.scala:115)
     akka.actor.Actor$class.apply(Actor.scala:318)
     ...
+```
+
+
+## Single Line Mode
+
+If you don't need stack trace logging and just print SQL in single line, use `singleLineMode = true`.
+
+```scala
+GlobalSettings.loggingSQLAndTime = new LoggingSQLAndTimeSettings(
+  enabled = true,
+  singleLineMode = true,
+  logLevel = 'DEBUG
+)
+```
+
+In this case, logging as follows:
+
+```
+2013-05-26 16:23:08,072 DEBUG [pool-4-thread-4] s.StatementExecutor$$anon$1 [Log.scala:81] [SQL Execution] select * from user where email = 'guillaume@sample.com'; (0 ms)
 ```
