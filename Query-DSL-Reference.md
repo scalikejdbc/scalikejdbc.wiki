@@ -166,23 +166,39 @@ val preferredClients: List[(Int, Int)] = withSQL {
 ### Insert
 
 ```scala
-withSQL { insert.into(Member).values(1, "Alice", DateTime.now) }.update.apply()
+withSQL { 
+  insert.into(Member).values(1, "Alice", DateTime.now) 
+}.update.apply()
+```
+
+Or `applyUpdate` is simpler. 
+
+But in some cases, applyUpdate causes compilation errors since Scala 2.10.1. This is not an issue of ScalikeJDBC. If you suffered it, use `withSQL { }.update.apply()` instead.
+
+```scala
 applyUpdate { insert.into(Member).values(2, "Bob", DateTime.now) }
 
 val c = Member.column
-applyUpdate { insert.into(Member).columns(c.id, c.name, c.createdAt).values(2, "Bob", DateTime.now) }
+applyUpdate { 
+  insert.into(Member).columns(c.id, c.name, c.createdAt).values(2, "Bob", DateTime.now) 
+}
 ```
 
 ### Delete
 
 ```scala
-withSQL { delete.from(Member).where.eq(c.id, 123) }.update.apply()
+withSQL { 
+  delete.from(Member).where.eq(Member.column.id, 123) 
+}.update.apply()
 ```
 
 ### Update
 
 ```scala
 withSQL { 
-  update(Member as m).set(m.name -> "Chris", m.updatedAt -> DateTime.now).where.eq(m.id, 2) 
+  update(Member).set(
+    Member.column.name -> "Chris", 
+    Member.column.updatedAt -> DateTime.now
+  ).where.eq(m.id, 2) 
 }.update.apply()
 ```
