@@ -171,9 +171,7 @@ withSQL {
 }.update.apply()
 ```
 
-Or `applyUpdate` is simpler. 
-
-But in some cases, applyUpdate causes compilation errors since Scala 2.10.1. This is not an issue of ScalikeJDBC. If you suffered it, use `withSQL { }.update.apply()` instead.
+Or `applyUpdate` is much simpler. But in some cases, applyUpdate causes compilation errors since Scala 2.10.1. This is not an issue of ScalikeJDBC. If you suffered it, use `withSQL { }.update.apply()` instead.
 
 ```scala
 applyUpdate { insert.into(Member).values(2, "Bob", DateTime.now) }
@@ -199,6 +197,6 @@ withSQL {
   update(Member).set(
     Member.column.name -> "Chris", 
     Member.column.updatedAt -> DateTime.now
-  ).where.eq(m.id, 2) 
+  ).where.eq(Member.column.id, 2) 
 }.update.apply()
 ```
