@@ -1,5 +1,19 @@
 # ScalikeJDBC
 
+## ML
+
+Join us!
+
+### ScalikeJDBC Users Group
+
+https://groups.google.com/group/scalikejdbc-users-group
+
+### scalikejdbc-users-group-ja
+
+https://groups.google.com/group/scalikejdbc-users-group-ja
+
+NOTE: Techinical support only for Japanese speakers. We never discuss library API design. 
+
 ## Basic information
 
 - [Getting Started](https://github.com/seratch/scalikejdbc/wiki/GettingStarted)
