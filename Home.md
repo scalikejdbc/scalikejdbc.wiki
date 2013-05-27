@@ -2,8 +2,6 @@
 
 ## ML
 
-Join us!
-
 ### ScalikeJDBC Users Group
 
 https://groups.google.com/group/scalikejdbc-users-group
@@ -12,7 +10,7 @@ https://groups.google.com/group/scalikejdbc-users-group
 
 https://groups.google.com/group/scalikejdbc-users-group-ja
 
-NOTE: Techinical support only for Japanese speakers. We never discuss library API design. 
+NOTE: Techinical support only for Japanese speakers. We never discuss library API design here. 
 
 ## Basic information
 
