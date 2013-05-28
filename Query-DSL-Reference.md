@@ -227,7 +227,7 @@ withSQL {
 
 ### Name confliction
 
-For example, your code already use `insert` or `update`, name confliction occurs.
+For example, if your code already uses `insert` or `update` as method names, name confliction occurs.
 
 ```scala
 def insert(e: Member)(implicit session: DBSession) {
