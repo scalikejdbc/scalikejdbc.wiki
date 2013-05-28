@@ -154,7 +154,7 @@ For instance, `m`'s APIs of `val m = Member.syntax("mm")` means as follows:
 
 - `Member.as(m)` will be converted to `members m` in SQL
 
-If you don't specify nothing as the arg of `Member.syntax(String)`, tableName will be set. For example,  `m.result.groupId` will be `"members.group_id as gi_on_members"`. If you specified as `Member.syntax("m")`, `m.result.groupId` will be `"members.group_id as gi_on_m"`. 
+If you use `Member.syntax()`, tableName will be set. For example,  `m.result.groupId` will be `"members.group_id as gi_on_members"`. If you specified as `Member.syntax("m")`, `m.result.groupId` will be `"members.group_id as gi_on_m"`. 
 
 That's all the rules of `SQLSyntaxSupport`. I believed that now the following code will be easy to understand for you.
 
