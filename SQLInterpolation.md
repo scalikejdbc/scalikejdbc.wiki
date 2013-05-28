@@ -227,64 +227,9 @@ val members = withSQL { select.from(Member as m) }.map(Member(m)).list.apply()
 // or select.all(m).from(Member as m)
 ```
 
-Join queries:
+Please see the following page in detail.
 
-```scala
-val orders: List[Order] = withSQL {
-  select
-    .from(Order as o)
-    .innerJoin(Product as p).on(o.productId, p.id)
-    .leftJoin(Account as a).on(o.accountId, a.id)
-    .where.eq(o.productId, 123)
-    .orderBy(o.id).desc
-    .limit(4)
-    .offset(0)
-  }.map(Order(o, p, a)).list.apply()
-```
-
-Dynamic query building:
-
-```scala
-def findOrder(id: Long, accountRequired: Boolean) = withSQL {
-  select
-    .from[Order](Order as o)
-    .innerJoin(Product as p).on(o.productId, p.id)
-    .map { sql =>
-      if (accountRequired) sql.leftJoin(Account as a).on(o.accountId, a.id) else sql
-    }.where.eq(o.id, 13)
-  }.map { rs => 
-    if (accountRequired) Order(o, p, a)(rs) else Order(o, p)(rs) 
-  }.single.apply()
-```
-
-Sub-queries:
-
-```scala
-import SQLSyntax.{ sum, gt }
-val x = SubQuery.syntax("x").include(o, p)
-val preferredClients: List[(Int, Int)] = withSQL {
-  select(sqls"${x(o).accountId} id", sqls"${sum(x(p).price)} as amount")
-    .from { select.all(o, p).from(Order as o).innerJoin(Product as p).on(o.productId, p.id).as(x) }
-    .groupBy(x(o).accountId)
-    .having(gt(sum(x(p).price), 300))
-    .orderBy(sqls"amount")
-  }.map(rs => (rs.int("id"), rs.int("amount"))).list.apply()
-```
-
-Update operations:
-
-```scala
-withSQL { insert.into(Member).values(1, "Alice", DateTime.now) }.update.apply()
-applyUpdate { insert.into(Member).values(2, "Bob", DateTime.now) }
-
-val c = Member.column
-applyUpdate { insert.into(Member).columns(c.id, c.name, c.createdAt).values(2, "Bob", DateTime.now) }
-
-withSQL { delete.from(Member).where.eq(c.id, 123) }.update.apply()
-withSQL { 
-  update(Member as m).set(m.name -> "Chris", m.updatedAt -> DateTime.now).where.eq(m.id, 2) 
-}.update.apply()
-```
+https://github.com/seratch/scalikejdbc/wiki/Query-DSL-Reference
 
 
 ## one-to-x APIs
@@ -387,4 +332,3 @@ val groups: List[Group] = withSQL {
    .map { (group, owner) => group.copy(owner = owner) }
    .list.apply()
 ```
-
