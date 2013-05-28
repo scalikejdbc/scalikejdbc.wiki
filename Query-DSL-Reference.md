@@ -113,6 +113,16 @@ withSQL {
 }.map(_.int(1)).list.apply()
 ```
 
+
+### between
+
+```scala
+withSQL {
+  select(o.result.id).from(Order as o).where.between(o.id, 13, 22)
+}.map(_.int(1)).list.apply()
+```
+
+
 ### distinct count
 
 ```scala
@@ -182,6 +192,20 @@ applyUpdate {
 }
 ```
 
+### Insert select
+
+```scala
+case class Product(id: Int, name: Option[String], price: Int)
+object Product extends SQLSyntaxSupport[Product]
+case class LegacyProduct(id: Option[Int], name: Option[String], price: Int)
+object LegacyProduct extends SQLSyntaxSupport[LegacyProduct]
+
+val lp = LegacyProduct.syntax("lp")
+withSQL {
+  insert.into(Product).select(_.from(LegacyProduct as lp).where.isNotNull(lp.id))
+}.update.apply()
+```
+
 ### Delete
 
 ```scala
@@ -200,3 +224,40 @@ withSQL {
   ).where.eq(Member.column.id, 2) 
 }.update.apply()
 ```
+
+### Name confliction
+
+For example, your code already use `insert` or `update`, name confliction occurs.
+
+```scala
+def insert(e: Member)(implicit session: DBSession) {
+  withSQL {
+    insert // compilation error
+      .into(Member).values(e.id, e.name)
+  }.update.apply()
+}
+```
+
+Use `QueryDSL` prefix or `insertInto`, `deleteFrom`.
+
+```scala
+def insert(e: Member)(implicit session: DBSession) {
+  withSQL {
+    QueryDSL.insert.into(Member).values(e.id, e.name)
+  }.update.apply()
+}
+
+def insert(e: Member)(implicit session: DBSession) {
+  withSQL {
+    insertInto(Member).values(e.id, e.name)
+  }.update.apply()
+}
+
+def delete(id: Long)(implicit session: DBSession) {
+  withSQL {
+    deleteFrom(Member).where.eq(Member.column.id, id)
+  }.update.apply()
+}
+```
+
+
