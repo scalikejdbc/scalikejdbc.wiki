@@ -17,6 +17,10 @@ import scalikejdbc.SQLInterpolation._
 val id = 123
 val member = sql"select id, name from members where id = ${id}"
     .map(rs => Member(rs)).single.apply()
+
+// above code is same as follows:
+// SQL("select id, name from members where id = {id}").bindByName('id -> id)
+//   .map(rs => Member(rs)).single.apply()
 ```
 
 Don't worry, this code is safely protected from SQL injection attacks. `${id}` will be a place holder.
