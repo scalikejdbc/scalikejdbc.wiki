@@ -7,11 +7,11 @@ ScalikeJDBC is A tidy SQL-based DB access library for Scala developers.
 https://github.com/seratch/scalikejdbc
 
 
-## Play 2.0 Scala
+## Play2 Scala
 
-ScalikeJDBC works with Play20 seamlessly.
+ScalikeJDBC works with Play2 seamlessly.
 
-http://www.playframework.org/documentation/2.0/ScalaHome
+http://www.playframework.com/documentation/2.1.1/ScalaHome
 
 
 ## Setting up manually
