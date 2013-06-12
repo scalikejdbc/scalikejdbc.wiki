@@ -32,20 +32,25 @@ https://speakerdeck.com/seratch/scalikejdbc-tutorial-for-beginners
 ## Examples
 
 - devteam-app: Query DSL and Play2 integration example
+
 https://github.com/seratch/devteam-app
 
 - SQLInterpolaton Basics
+
 https://github.com/seratch/scalikejdbc/blob/develop/scalikejdbc-interpolation/src/test/scala/scalikejdbc/SQLInterpolationSpec.scala
 
 - Query DSL usage
+
 https://github.com/seratch/scalikejdbc/blob/develop/scalikejdbc-interpolation/src/test/scala/scalikejdbc/QueryInterfaceSpec.scala
 
 - Play2 model style examples
+
 https://github.com/seratch/scalikejdbc/tree/develop/scalikejdbc-play-plugin/test/zentasks/app/models
 https://github.com/seratch/finagle-cluster-demo/tree/master/app/models
 https://github.com/seratch/play-todolist2/tree/master/app/models
 
 - Old style examples to understand  lower layer
+
 https://github.com/seratch/scalikejdbc/blob/develop/scalikejdbc-library/src/test/scala/BasicUsageSpec.scala
 
 ## Integration with Play2
