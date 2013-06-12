@@ -31,29 +31,27 @@ https://speakerdeck.com/seratch/scalikejdbc-tutorial-for-beginners
 
 ## Examples
 
-- devteam-app: Query DSL and Play2 integration example
+### devteam-app: Query DSL and Play2 integration example
 
 https://github.com/seratch/devteam-app
 
-- SQLInterpolaton Basics
+### SQLInterpolaton Basics
 
-https://github.com/seratch/scalikejdbc/blob/develop/scalikejdbc-interpolation/src/test/scala/scalikejdbc/SQLInterpolationSpec.scala
+[SQLInterpolationSpec.scala](https://github.com/seratch/scalikejdbc/blob/develop/scalikejdbc-interpolation/src/test/scala/scalikejdbc/SQLInterpolationSpec.scala)
 
-- Query DSL usage
+### Query DSL usage
 
-https://github.com/seratch/scalikejdbc/blob/develop/scalikejdbc-interpolation/src/test/scala/scalikejdbc/QueryInterfaceSpec.scala
+- [QueryInterfaceSpec.scala](https://github.com/seratch/scalikejdbc/blob/develop/scalikejdbc-interpolation/src/test/scala/scalikejdbc/QueryInterfaceSpec.scala)
 
-- Play2 model style examples
+### Play2 model style examples
 
-[zentasks models](https://github.com/seratch/scalikejdbc/tree/develop/scalikejdbc-play-plugin/test/zentasks/app/models)
+- [zentasks models](https://github.com/seratch/scalikejdbc/tree/develop/scalikejdbc-play-plugin/test/zentasks/app/models)
+- [finagle-cluster-demo models](https://github.com/seratch/finagle-cluster-demo/tree/master/app/models)
+- [play-todolist2 models](https://github.com/seratch/play-todolist2/tree/master/app/models)
 
-[finagle-cluster-demo models](https://github.com/seratch/finagle-cluster-demo/tree/master/app/models)
+### Old style examples to understand  lower layer
 
-[play-todolist2 models](https://github.com/seratch/play-todolist2/tree/master/app/models)
-
-- Old style examples to understand  lower layer
-
-https://github.com/seratch/scalikejdbc/blob/develop/scalikejdbc-library/src/test/scala/BasicUsageSpec.scala
+[BasicUsageSpec.scala](https://github.com/seratch/scalikejdbc/blob/develop/scalikejdbc-library/src/test/scala/BasicUsageSpec.scala)
 
 ## Integration with Play2
 
