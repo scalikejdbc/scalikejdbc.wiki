@@ -45,9 +45,11 @@ https://github.com/seratch/scalikejdbc/blob/develop/scalikejdbc-interpolation/sr
 
 - Play2 model style examples
 
-https://github.com/seratch/scalikejdbc/tree/develop/scalikejdbc-play-plugin/test/zentasks/app/models
-https://github.com/seratch/finagle-cluster-demo/tree/master/app/models
-https://github.com/seratch/play-todolist2/tree/master/app/models
+[zentasks models](https://github.com/seratch/scalikejdbc/tree/develop/scalikejdbc-play-plugin/test/zentasks/app/models)
+
+[finagle-cluster-demo models](https://github.com/seratch/finagle-cluster-demo/tree/master/app/models)
+
+[play-todolist2 models](https://github.com/seratch/play-todolist2/tree/master/app/models)
 
 - Old style examples to understand  lower layer
 
