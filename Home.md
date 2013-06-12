@@ -33,11 +33,11 @@ https://speakerdeck.com/seratch/scalikejdbc-tutorial-for-beginners
 
 ### devteam-app: Query DSL and Play2 integration example
 
-https://github.com/seratch/devteam-app
+- [devteam-app](https://github.com/seratch/devteam-app)
 
 ### SQLInterpolaton Basics
 
-[SQLInterpolationSpec.scala](https://github.com/seratch/scalikejdbc/blob/develop/scalikejdbc-interpolation/src/test/scala/scalikejdbc/SQLInterpolationSpec.scala)
+- [SQLInterpolationSpec.scala](https://github.com/seratch/scalikejdbc/blob/develop/scalikejdbc-interpolation/src/test/scala/scalikejdbc/SQLInterpolationSpec.scala)
 
 ### Query DSL usage
 
@@ -51,7 +51,7 @@ https://github.com/seratch/devteam-app
 
 ### Old style examples to understand  lower layer
 
-[BasicUsageSpec.scala](https://github.com/seratch/scalikejdbc/blob/develop/scalikejdbc-library/src/test/scala/BasicUsageSpec.scala)
+- [BasicUsageSpec.scala](https://github.com/seratch/scalikejdbc/blob/develop/scalikejdbc-library/src/test/scala/BasicUsageSpec.scala)
 
 ## Integration with Play2
 
