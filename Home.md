@@ -6,7 +6,7 @@
 
 https://groups.google.com/group/scalikejdbc-users-group
 
-### ScalikeJDBC Users Group Japan (日本語)
+### ScalikeJDBC Users Group Japan
 
 https://groups.google.com/group/scalikejdbc-users-group-ja
 
@@ -31,7 +31,7 @@ https://speakerdeck.com/seratch/scalikejdbc-tutorial-for-beginners
 
 ## Samples
 
-### devteam-app: Query DSL and Play2 integration example
+### Query DSL and Play2 Integration Examples
 
 - [devteam-app](https://github.com/seratch/devteam-app)
 
@@ -39,7 +39,7 @@ https://speakerdeck.com/seratch/scalikejdbc-tutorial-for-beginners
 
 - [SQLInterpolationSpec.scala](https://github.com/seratch/scalikejdbc/blob/develop/scalikejdbc-interpolation/src/test/scala/scalikejdbc/SQLInterpolationSpec.scala)
 
-### Query DSL usage
+### Query DSL Usage
 
 - [QueryInterfaceSpec.scala](https://github.com/seratch/scalikejdbc/blob/develop/scalikejdbc-interpolation/src/test/scala/scalikejdbc/QueryInterfaceSpec.scala)
 
