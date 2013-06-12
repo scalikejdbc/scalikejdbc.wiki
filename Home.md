@@ -1,12 +1,12 @@
 # ScalikeJDBC
 
-## ML
+## Users Mailing List
 
 ### ScalikeJDBC Users Group
 
 https://groups.google.com/group/scalikejdbc-users-group
 
-### scalikejdbc-users-group-ja
+### ScalikeJDBC Users Group Japan (日本語)
 
 https://groups.google.com/group/scalikejdbc-users-group-ja
 
@@ -29,7 +29,7 @@ https://speakerdeck.com/seratch/scalikejdbc-tutorial-for-beginners
 - [Test Support](https://github.com/seratch/scalikejdbc/wiki/Test-Support)
 - [Testing with ConnectionPoolContext](https://github.com/seratch/scalikejdbc/wiki/TestingWithConnectionPoolContext)
 
-## Examples
+## Samples
 
 ### devteam-app: Query DSL and Play2 integration example
 
