@@ -41,6 +41,13 @@ scalikejdbcSettings
 sbt "scalikejdbc-gen [table-name (class-name)]"
 ```
 
+e.g.
+
+```
+sbt "scalikejdbc-gen company"
+sbt "scalikejdbc-gen companies Company"
+```
+
 ### Output example
 
 From the following table:
