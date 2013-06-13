@@ -5,8 +5,6 @@
 ### project/plugins.sbt
 
 ```
-resolvers += "Sonatype OSS" at "http://oss.sonatype.org/content/repositories/releases"
-
 // Don't forget adding your JDBC driver
 libraryDependencies += "org.hsqldb" % "hsqldb" % "[2,)"
 
