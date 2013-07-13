@@ -13,7 +13,7 @@
 - [Chris Birchall (@cb372)](https://github.com/cb372)
 - [Kengo Asamizu (@rabitarochan)](https://github.com/rabitarochan)
 - [Michal Bernhard (@michalbcz)](https://github.com/michalbcz)
-- [Shinobu Aoki (@emalock2)](https://github.com/emalock2)
+- [Shinobu Aoki (@emalock3)](https://github.com/emalock3)
 
 ## Issue Report, Wiki maintenance or any feedback
 
