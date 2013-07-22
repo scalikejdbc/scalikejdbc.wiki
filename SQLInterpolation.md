@@ -244,7 +244,7 @@ Simple example:
 case class Group(id: Long, name: String, members: Seq[Member] = Nil)
 case class Member(id: Long, name: String)
 
-object Group extednds SQLSyntaxSupport[Group] { /* ... */ }
+object Group extends SQLSyntaxSupport[Group] { /* ... */ }
 object Member extends SQLSyntaxSupport[Member] {
   override val tableName = "members"
   def opt(m: ResultName[Member])(rs: WrappedResultSet) = rs.longOpt(m.id).map(_ => Member(m)(rs))
