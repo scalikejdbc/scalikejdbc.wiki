@@ -34,7 +34,7 @@ https://speakerdeck.com/seratch/scalikejdbc-tutorial-for-beginners
 
 ### Query DSL and Play2 Integration Examples
 
-- [devteam-app](https://github.com/seratch/devteam-app)
+- [ScalikeJBDC Activator Template](https://github.com/seratch/hello-scalikejdbc)
 
 ### SQLInterpolaton Basics
 
