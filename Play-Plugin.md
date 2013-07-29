@@ -43,6 +43,11 @@ db.default.url="jdbc:h2:mem:play"
 db.default.user="sa"
 db.default.password="sa"
 
+db.secondary.driver=org.h2.Driver
+db.secondary.url="jdbc:h2:mem:play2"
+db.secondary.user="sa"
+db.secondary.password="sa"
+
 # ScalikeJDBC original configuration
 
 #db.default.poolInitialSize=10
@@ -89,7 +94,36 @@ object Project extends SQLSyntaxSupport[Project] {
   def find(id: Long)(implicit session: DBSession = AutoSession): Option[Project] = withSQL {
     select.from(Project as p).where.eq(p.id, id)
   }.map(Project(p.resultName)).single.apply()
+/*
+The above code is mostly same as the following code:
+DB.readOnly { implicit s =>
+  withSQL { select.from(Company as c).where.eq(c.id, id) }.map(Company(c.resultName)).single.apply()
+}
+*/
 
+...
+}
+
+case class Company(id: Long, name: String)
+
+object Company extends SQLSyntaxSupport[Company] {
+  override val tableName = "company"
+  override val columnNames = Seq("id", "name")
+
+  def apply(c: ResultName[Company])(rs: WrappedResultSet): Project = new Company(id = rs.long(c.id), name = rs.string(c.name))
+
+  private val c = Company.syntax("c")
+
+  def find(id: Long)(implicit session: DBSession = NamedAutoSession('secondary)): Option[Company] = withSQL {
+    select.from(Company as c).where.eq(c.id, id)
+  }.map(Company(c.resultName)).single.apply()
+
+/*
+The above code is mostly same as the following code:
+NamedDB('secondary).readOnly { implicit s =>
+  withSQL { select.from(Company as c).where.eq(c.id, id) }.map(Company(c.resultName)).single.apply()
+}
+*/
 ...
 }
 ```
