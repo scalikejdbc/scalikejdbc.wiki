@@ -22,6 +22,7 @@ https://speakerdeck.com/seratch/scalikejdbc-tutorial-for-beginners
 
 - [Getting Started](https://github.com/seratch/scalikejdbc/wiki/GettingStarted)
 - [SQLInterpolation](https://github.com/seratch/scalikejdbc/wiki/SQLInterpolation)
+- [One-to-X APIs](https://github.com/seratch/scalikejdbc/wiki/One-To-X-APIs)
 - [Query DSL Reference](https://github.com/seratch/scalikejdbc/wiki/Query-DSL-Reference)
 - [Config](https://github.com/seratch/scalikejdbc/wiki/Config)
 - [Logging SQL And Timing](https://github.com/seratch/scalikejdbc/wiki/LoggingSQLAndTime)
