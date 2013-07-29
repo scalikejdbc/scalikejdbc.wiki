@@ -30,3 +30,4 @@
 - [Seitaro Yuuki (@hexx)](https://github.com/hexx)
 - [René Grüner Vangsgaard (@rvangsgaard)](https://github.com/rvangsgaard)
 - [Kengo Asamizu (@rabitarochan)](https://github.com/rabitarochan)
+- [Kenji Yoshida (@xuwei-k)](https://github.com/xuwei-k)
