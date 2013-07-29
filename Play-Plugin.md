@@ -107,7 +107,7 @@ DB.readOnly { implicit s =>
 case class Company(id: Long, name: String)
 
 object Company extends SQLSyntaxSupport[Company] {
-  override val tableName = "company"
+  // cannot omit `columnNames` definition for NamedDB
   override val columnNames = Seq("id", "name")
 
   def apply(c: ResultName[Company])(rs: WrappedResultSet): Project = new Company(id = rs.long(c.id), name = rs.string(c.name))
