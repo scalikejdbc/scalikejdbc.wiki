@@ -3,7 +3,7 @@
 SQLInterpolation is an SQL builder which uses String interpolation since Scala 2.10. Add scalikejbdc-interpolation to libraryDependencies.
 
 ```
-libraryDependencies += "com.github.seratch" %% "scalikejdbc-interpolation" % "[1.5,)"
+libraryDependencies += "com.github.seratch" %% "scalikejdbc-interpolation" % "[1.6,)"
 ```
 
 The usage is pretty simple - just embedding values into sql"" template without `#bind` or `#bindByName`. It looks really cool.
@@ -183,6 +183,26 @@ val m = Member.syntax("m")
 val members = sql"select ${m.result.*} from ${Member.as(m)}".map(Member(m)).list.apply()
 // select m.id as i_on_m, m.name as n_on_m from members m
 ```
+
+If you need just column names for insert/update/delete queries, use `#column.{name}` like this:
+
+```scala
+val c = Member.column
+sql"insert into ${Member.table} (${c.name}, ${c.birthday}) values (${name}, ${birthday})"
+  .update.apply()
+```
+
+Since `#column` is a member of `SQLSyntaxSupport[A]`, you can use `#column` in `Member` object:
+
+```scala
+object Member extends SQLSyntaxSupport[Member] {
+  def create(name: String, birthday: LocalDate)(implicit s: DBSession = AutoSession): Member = {
+    val id = sql"insert into ${table} (${column.name}, ${column.birthday}) values (${name}, ${birthday})"
+      .updateAndReturnGeneratedKey.apply()
+    Member(id, name, birthday)
+  }
+```
+
 
 ## Query DSL since 1.6.0
 
