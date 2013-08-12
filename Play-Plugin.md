@@ -25,7 +25,9 @@ https://github.com/seratch/scalikejdbc/tree/master/scalikejdbc-play-plugin/test/
 ```scala
 val appDependencies = Seq(
   "com.github.seratch" %% "scalikejdbc"             % "[1.6,)",
-  "com.github.seratch" %% "scalikejdbc-play-plugin" % "[1.6,)"
+  "com.github.seratch" %% "scalikejdbc-play-plugin" % "[1.6,)",
+  // substitute this for whatever DB driver you're using:
+  "com.h2database"     %  "h2"                      % "1.3,)"
 )
 ```
 
