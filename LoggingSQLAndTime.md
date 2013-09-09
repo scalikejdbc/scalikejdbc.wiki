@@ -63,3 +63,26 @@ In this case, logging as follows:
 ```
 2013-05-26 16:23:08,072 DEBUG [pool-4-thread-4] s.StatementExecutor$$anon$1 [Log.scala:81] [SQL Execution] select * from user where email = 'guillaume@sample.com'; (0 ms)
 ```
+
+### Sedning data to external services
+
+You can use hooks such as `GlobalSettings.queryCompletionListener` and `GlobalSettings.queryFailureListener`.
+
+```scala
+import org.fluentd.logger.scala._
+val logger = FluentLoggerFactory.getLogger("scalikejdbc")
+
+GlobalSettings.queryCompletionListener = (sql: String, params: Seq[Any], millis: Long) => {
+  if (millis > 1000L) {
+    logger.log("completion", Map(
+      "sql" -> sql,
+      "params" -> params.mkString("[", ",", "]"),
+      "millis" -> millis))
+  }
+}
+
+val counts = DB readOnly { implicit s =>
+  sql"select product_id, count(*) from orders group by product_id"
+    .map(rs => OrderCount(rs)).list.apply()
+}
+```
