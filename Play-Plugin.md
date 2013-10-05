@@ -85,6 +85,11 @@ case class Project(id: Long, folder: String, name: String)
 
 object Project extends SQLSyntaxSupport[Project] {
 
+  // If the table name is same as snake_case'd name of this companion object, you don't need to specify tableName explicitly.
+  override val tableName = "project"
+  // By default, column names will be cached from meta data automatically when accessing this table for the first time.
+  override val columns = Seq("id", "folder", "name")
+
   def apply(p: ResultName[Project])(rs: WrappedResultSet): Project = new Project(
     id = rs.long(p.id),
     folder = rs.string(p.folder),
