@@ -108,8 +108,8 @@ In spite of column names are not defined anywhere, `${m.result.*}` is converted 
 If you need to define column names by yourself or need to access multi databases, please define column names as follows:
 
 ```scala
-object Group extends SQLSyntaxSupport[Group] {
-  override val tableName = "groups"
+object GroupMember extends SQLSyntaxSupport[GroupMember] {
+  override val tableName = "group_member"
   override val columns = Seq("id", "name", "group_id")
 }
 ```
