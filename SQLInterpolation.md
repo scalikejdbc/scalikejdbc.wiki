@@ -59,6 +59,8 @@ case class Group(id: Long, name: String)
 case class GroupMember(id: Long, name: String, groupId: Option[Long] = None, group: Option[Group])
 
 object Group extends SQLSyntaxSupport[Group] {
+  // If the table name is same as snake_case'd name of this companion object, you don't need to specify tableName explicitly.
+  override val tableName = "groups"
   def apply(g: ResultName[Group])(rs: WrappedResultSet) = new Group(rs.long(g.id), rs.string(g.name))
 }
 object GroupMember extends SQLSyntaxSupport[GroupMember] { 
@@ -92,7 +94,7 @@ Though the above code contains some `${...}` parts, I believe that you can under
 select 
    m.id as i_on_m, m.name as n_on_m, m.group_id as gi_on_m, g.id as i_on_g, g.name as n_on_g
 from 
-  group_memebr m left join group g on m.group_id = g.id
+  group_member m left join group g on m.group_id = g.id
 where
   m.id = ?
 ```
@@ -107,7 +109,7 @@ If you need to define column names by yourself or need to access multi databases
 
 ```scala
 object Group extends SQLSyntaxSupport[Group] {
-  override val tableName = "group_member"
+  override val tableName = "groups"
   override val columns = Seq("id", "name", "group_id")
 }
 ```
