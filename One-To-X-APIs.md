@@ -30,7 +30,7 @@ val groups: List[Group] = withSQL {
 ```scala
 case class Group(id: Long, name: String, events: Seq[Event] = Nil, members: Seq[Member] = Nil)
 case class Member(id: Long, name: String)
-case class Eevnt(id: Long, name: String) { /* ... */ }
+case class Event(id: Long, name: String) { /* ... */ }
 
 val (g, m, e) = (Group.syntax, Member.syntax, Event.syntax)
 val groups: List[Group] = withSQL {
