@@ -68,17 +68,16 @@ def findOrder(id: Long, accountRequired: Boolean) = withSQL {
   }.single.apply()
 ```
 
-If you just need to append optional conditions, `dynamicAndConditions` and `dynamicOrConditons` are useful.
+If you just need to append optional conditions, `toAndConditionOpt`, and `toOrConditionOpt ` are useful.
 
 ```scala
 val (productId, accountId) = (Some(1), None)
 val ids = withSQL {
   select(o.result.id).from(Order as o)
-    .where
-    .dynamicAndConditions(
+    .where(sqls.toAndConditionOpt(
       productId.map(id => sqls.eq(o.productId, id)),
       accountId.map(id => sqls.eq(o.accountId, id))
-    )
+    ))
     .orderBy(o.id)
 }.map(_.int(1)).list.apply()
 ```
@@ -259,5 +258,4 @@ def delete(id: Long)(implicit session: DBSession) {
   }.update.apply()
 }
 ```
-
 
