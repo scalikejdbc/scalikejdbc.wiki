@@ -14,7 +14,8 @@
 - [Kengo Asamizu (@rabitarochan)](https://github.com/rabitarochan)
 - [Michal Bernhard (@michalbcz)](https://github.com/michalbcz)
 - [Shinobu Aoki (@emalock3)](https://github.com/emalock3)
-- [Yusuke Arakaki (@Arakaki](https://github.com/Arakaki)
+- [kxbmap (@kxbmap)](https://github.com/kxbmap)
+- [Yusuke Arakaki (@Arakaki)](https://github.com/Arakaki)
 
 ## Issue Report, Wiki maintenance or any feedback
 
