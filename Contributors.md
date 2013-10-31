@@ -14,6 +14,7 @@
 - [Kengo Asamizu (@rabitarochan)](https://github.com/rabitarochan)
 - [Michal Bernhard (@michalbcz)](https://github.com/michalbcz)
 - [Shinobu Aoki (@emalock3)](https://github.com/emalock3)
+- [Yusuke Arakaki (@Arakaki](https://github.com/Arakaki)
 
 ## Issue Report, Wiki maintenance or any feedback
 
@@ -31,5 +32,4 @@
 - [René Grüner Vangsgaard (@rvangsgaard)](https://github.com/rvangsgaard)
 - [Kengo Asamizu (@rabitarochan)](https://github.com/rabitarochan)
 - [Kenji Yoshida (@xuwei-k)](https://github.com/xuwei-k)
-- [Yusuke Arakaki (@Arakaki)(https://github.com/Arakaki)
 - [Gabriel Raineri (@graineri)](https://github.com/graineri)
