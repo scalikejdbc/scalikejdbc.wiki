@@ -1,5 +1,9 @@
 # ScalikeJDBC
 
+## Website
+
+http://scalikejdbc.org/
+
 ## Users Mailing List
 
 ### ScalikeJDBC Users Group
@@ -18,29 +22,17 @@ ScalikeJDBC Tutorial for Beginners
 
 https://speakerdeck.com/seratch/scalikejdbc-tutorial-for-beginners
 
-## Basic information
-
-- [Getting Started](https://github.com/seratch/scalikejdbc/wiki/GettingStarted)
-- [SQLInterpolation](https://github.com/seratch/scalikejdbc/wiki/SQLInterpolation)
-- [One-to-X APIs](https://github.com/seratch/scalikejdbc/wiki/One-To-X-APIs)
-- [Query DSL Reference](https://github.com/seratch/scalikejdbc/wiki/Query-DSL-Reference)
-- [Config](https://github.com/seratch/scalikejdbc/wiki/Config)
-- [Logging SQL And Timing](https://github.com/seratch/scalikejdbc/wiki/LoggingSQLAndTime)
-- [Generating Models](https://github.com/seratch/scalikejdbc/wiki/Generating-Models)
-- [Test Support](https://github.com/seratch/scalikejdbc/wiki/Test-Support)
-- [Testing with ConnectionPoolContext](https://github.com/seratch/scalikejdbc/wiki/TestingWithConnectionPoolContext)
-
 ## Samples
 
 ### Query DSL and Play2 Integration Examples
 
 - [ScalikeJBDC Activator Template](https://github.com/seratch/hello-scalikejdbc)
 
-### SQLInterpolaton Basics
+### SQLInterpolaton Test code
 
 - [SQLInterpolationSpec.scala](https://github.com/seratch/scalikejdbc/blob/develop/scalikejdbc-interpolation/src/test/scala/scalikejdbc/SQLInterpolationSpec.scala)
 
-### Query DSL Usage
+### QueryDSL Test code
 
 - [QueryInterfaceSpec.scala](https://github.com/seratch/scalikejdbc/blob/develop/scalikejdbc-interpolation/src/test/scala/scalikejdbc/QueryInterfaceSpec.scala)
 
