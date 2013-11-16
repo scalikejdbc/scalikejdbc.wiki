@@ -1,3 +1,8 @@
+------
+__This page is no longer maintained. See http://scalikejdbc.org/__
+------
+
+
 # ScalikeJDBC Play Fixture Plugin
 
 ## Setting up manually
