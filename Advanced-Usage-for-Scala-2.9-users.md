@@ -1,4 +1,4 @@
-__This page is no longer maintained. See the website.__
+# __This page is no longer maintained. See the website.__
 
 http://scalikejdbc.org/
 
