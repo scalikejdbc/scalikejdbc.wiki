@@ -1,3 +1,7 @@
+------
+__This page is no longer maintained. See http://scalikejdbc.org/__
+------
+
 # ScalikeJDBC Getting Started
 
 ## SQLInterpolation を使ってください
