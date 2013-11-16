@@ -1,3 +1,7 @@
+------
+__This page is no longer maintained. See http://scalikejdbc.org/__
+------
+
 # ScalikeJDBC Command Line Interface
 
 A simple console to connect database via JDBC.
