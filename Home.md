@@ -2,6 +2,8 @@
 
 ## Website
 
+Basically all the information is gathered there.
+
 http://scalikejdbc.org/
 
 ## Users Mailing List
@@ -15,12 +17,6 @@ https://groups.google.com/group/scalikejdbc-users-group
 https://groups.google.com/group/scalikejdbc-users-group-ja
 
 NOTE: Technical support for Japanese speakers. We never discuss library API design here. 
-
-## Introduction
-
-ScalikeJDBC Tutorial for Beginners
-
-https://speakerdeck.com/seratch/scalikejdbc-tutorial-for-beginners
 
 ## Samples
 
