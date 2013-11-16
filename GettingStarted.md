@@ -1,4 +1,7 @@
-# ScalikeJDBC - A thin JDBC wrapper in Scala
+
+------
+__This page is no longer maintained. See http://scalikejdbc.org/__
+------
 
 ## Use SQLInterpolation now!
 
