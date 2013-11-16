@@ -1,4 +1,6 @@
-# ScalikeJDBC Query DSL reference
+------
+__This page is no longer maintained. See http://scalikejdbc.org/__
+------
 
 You can find some example here:
 
