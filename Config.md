@@ -1,3 +1,7 @@
+------
+__This page is no longer maintained. See http://scalikejdbc.org/__
+------
+
 # ScalikeJDBC Config
 
 This is an easy-to-use configuration loader for ScalikeJDBC which reads typesafe config.
