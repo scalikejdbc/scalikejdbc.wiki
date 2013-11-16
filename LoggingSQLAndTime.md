@@ -1,3 +1,7 @@
+------
+__This page is no longer maintained. See http://scalikejdbc.org/__
+------
+
 ## Checking the actual SQL and timing
 
 Using LogginSQLAndTime feature, you can check the actual SQL(not exactly) and time.
