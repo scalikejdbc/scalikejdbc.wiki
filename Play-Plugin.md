@@ -1,5 +1,9 @@
 # ScalikeJDBC Play Plugin
 
+------
+__This page is no longer maintained. See http://scalikejdbc.org/__
+------
+
 ## ScalikeJDBC
 
 ScalikeJDBC is A tidy SQL-based DB access library for Scala developers.
