@@ -1,3 +1,7 @@
+------
+__This page is no longer maintained. See http://scalikejdbc.org/__
+------
+
 ```scala
 import org.scalatest._
 import org.scalatest.matchers._
