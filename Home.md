@@ -62,6 +62,3 @@ https://speakerdeck.com/seratch/scalikejdbc-tutorial-for-beginners
 - [Advanced Usage for Scala 2.9 users](https://github.com/seratch/scalikejdbc/wiki/Advanced-Usage-for-Scala-2.9-users)
 - [Getting Started（日本語）](https://github.com/seratch/scalikejdbc/wiki/GettingStartedInJapanese)
 
-## ScalikeJDBC Team
-
-- [Contributors](https://github.com/seratch/scalikejdbc/wiki/Contributors)
