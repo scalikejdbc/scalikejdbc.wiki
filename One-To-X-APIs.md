@@ -1,3 +1,8 @@
+------
+__This page is no longer maintained. See http://scalikejdbc.org/__
+------
+
+
 ## one-to-x APIs
 
 Basically, you can write all the mapping operations with using `#map` or `#foldLeft`. But ScalikeJDBC provides you some useful APIs to map results to objects.
