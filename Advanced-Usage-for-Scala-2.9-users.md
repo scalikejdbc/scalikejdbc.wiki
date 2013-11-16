@@ -1,6 +1,6 @@
-# __This page is no longer maintained. See the website.__
-
-http://scalikejdbc.org/
+------
+__This page is no longer maintained. See http://scalikejdbc.org/__
+------
 
 # Advanced Usage for Scala 2.9 users
 
