@@ -1,3 +1,7 @@
+------
+__This page is no longer maintained. See http://scalikejdbc.org/__
+------
+
 ## What's StringSQLRunner?
 
 `scalikejdbc.StringSQLRunner` is an easy-to-use tool.
