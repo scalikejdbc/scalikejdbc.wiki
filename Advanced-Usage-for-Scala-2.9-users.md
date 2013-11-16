@@ -1,3 +1,7 @@
+__This page is no longer maintained. See the website.__
+
+http://scalikejdbc.org/
+
 # Advanced Usage for Scala 2.9 users
 
 [CAUTION] these techniques are already too old style. Please take a look at these pages.
