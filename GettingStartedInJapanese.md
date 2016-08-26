@@ -18,7 +18,7 @@ https://github.com/seratch/scalikejdbc/wiki/Query-DSL-Reference
 
 こちらのサンプルをご覧ください。
 
-https://github.com/seratch/scalikejdbc/blob/master/scalikejdbc-library/src/test/scala/BasicUsageSpec.scala
+https://github.com/seratch/scalikejdbc/blob/master/scalikejdbc-core/src/test/scala/BasicUsageSpec.scala
 
 
 ## scalikejdbc.DB
